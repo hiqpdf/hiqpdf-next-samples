@@ -1,0 +1,515 @@
+@model HiQPdf_Next_AspNetDemo.Models.PdfHeadersAndFootersMergeViewModel
+@{
+    ViewBag.Title = "Add Header and Footer to PDF from Multiple HTML";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function toggleHeaderSource(convertUrl) {
+        var urlPanel = document.getElementById("headerUrlPanel");
+        var htmlStringPanel = document.getElementById("headerHtmlPanel");
+
+        if (convertUrl && urlPanel.style.display == "none") {
+            urlPanel.style.display = "block";
+            htmlStringPanel.style.display = "none";
+        }
+        else if (!convertUrl && htmlStringPanel.style.display == "none") {
+            urlPanel.style.display = "none";
+            htmlStringPanel.style.display = "block";
+        }
+    }
+
+    function toggleFooterSource(convertUrl) {
+        var urlPanel = document.getElementById("footerUrlPanel");
+        var htmlStringPanel = document.getElementById("footerHtmlPanel");
+
+        if (convertUrl && urlPanel.style.display == "none") {
+            urlPanel.style.display = "block";
+            htmlStringPanel.style.display = "none";
+        }
+        else if (!convertUrl && htmlStringPanel.style.display == "none") {
+            urlPanel.style.display = "none";
+            htmlStringPanel.style.display = "block";
+        }
+    }
+
+    SelectTreeViewNode("treeView_PdfHeadersAndFooters_MergeHtml");
+
+    function toggleTemplateZoom() {
+        var sameZoom = document.getElementById("templateZoomCheckBox").checked;
+        document.getElementById("headerZoomTextBox").disabled = sameZoom;
+        document.getElementById("footerZoomTextBox").disabled = sameZoom;
+    }
+    window.addEventListener("load", toggleTemplateZoom);
+</script>
+
+<form asp-action="MergePdf" asp-controller="PdfHeadersAndFootersMergeHtml" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tbody>
+            <tr>
+                <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                    Add Header and Footer to PDF from Multiple HTML
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Apply a header and a footer to a PDF document that renders several HTML documents one after the other. The header and the footer are HTML templates
+                    of the document, from a string or from a URL, drawn on every page with the page numbers of the whole document through the
+                    {page_number} and {total_pages} variables.
+
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    First HTML Page URL
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="Url1" id="textBoxUrl1" type="text" style="width:590px;" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 8px"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    Second HTML Page URL
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="Url2" id="textBoxUrl2" type="text" style="width:590px;" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 8px"></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span style="font-weight:normal;"><input asp-for="SecondDocumentStart" type="radio" id="newPageRadioButton" value="NewPage" /><label for="newPageRadioButton">Start on a new page</label></span>
+                                    <span style="font-weight:normal; margin-left: 15px"><input asp-for="SecondDocumentStart" type="radio" id="continueRadioButton" value="Continue" /><label for="continueRadioButton">Continue on the page where the first document ends</label></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 8px"></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="TemplateZoomFromDocuments" id="templateZoomCheckBox" type="checkbox" checked="checked" onclick="toggleTemplateZoom()"><label for="templateZoomCheckBox">Same Zoom as the HTML Documents for the Header and Footer</label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tr>
+                            <td style="font-weight: bold" colspan="2">
+                                HTML Header Options
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height: 8px" colspan="2"></td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <table>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            <span style="font-weight:normal;"><input asp-for="HeaderHtmlSource" id="headerUrlRadioButton" type="radio" value="Url" onclick="javascript: toggleHeaderSource(true)"><label for="headerUrlRadioButton">Header URL</label></span>
+                                                        </td>
+                                                        <td style="width: 50px"></td>
+                                                        <td>
+                                                            <span style="font-weight:normal;"><input asp-for="HeaderHtmlSource" id="headerHtmlRadioButton" type="radio" value="Html" onclick="javascript: toggleHeaderSource(false)"><label for="headerHtmlRadioButton">Header HTML String</label></span>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 8px"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div id="headerHtmlPanel" style="display:none">
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td style="font-weight: bold">
+                                                                Header HTML
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <textarea asp-for="HeaderHtmlTextBox" id="headerHtmlTextBox" rows="2" cols="20" style="height:200px;width:500px;"></textarea>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="height: 10px"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="font-weight: bold">
+                                                                Base URL
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <input asp-for="HeaderHtmlBaseUrlTextBox" id="headerHtmlBaseUrlTextBox" type="text" style="width:500px;" />
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div id="headerUrlPanel">
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td style="padding-bottom: 5px; font-weight: bold">
+                                                                Header URL
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <input asp-for="HeaderUrlTextBox" id="headerUrlTextBox" type="text" style="width:500px;" />
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 10px"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <table>
+                                                <tr>
+                                                    <td>
+                                                        <input asp-for="HeaderEnabled" id="headerEnabledCheckBox" type="checkbox" /><label for="headerEnabledCheckBox">Header Enabled</label>
+                                                    </td>
+                                                    <td style="width: 20px"></td>
+                                                    <td>
+                                                        Header Height:
+                                                    </td>
+                                                    <td style="width: 5px"></td>
+                                                    <td>
+                                                        <input asp-for="HeaderHeight" id="headerHeightTextBox" type="text" style="width:35px;" />
+                                                    </td>
+                                                    <td style="width: 5px"></td>
+                                                    <td>
+                                                        pt
+                                                    </td>
+                                                    <td style="width: 20px"></td>
+                                                    <td>
+                                                        <input asp-for="FitHeaderHeight" id="fitHeaderHeightCheckBox" type="checkbox" /><label for="fitHeaderHeightCheckBox">Fit Content to Height</label>
+                                                    </td>
+                                                    <td style="width: 20px"></td>
+                                                    <td>
+                                                        Zoom:
+                                                    </td>
+                                                    <td style="width: 5px"></td>
+                                                    <td>
+                                                        <input asp-for="HeaderZoom" type="text" id="headerZoomTextBox" style="width:35px;">
+                                                    </td>
+                                                    <td style="width: 5px"></td>
+                                                    <td>
+                                                        %
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 10px"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <table>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            <input asp-for="SkipHeaderVariablesParsing" id="skipHeaderVariablesParsingCheckBox" type="checkbox" /><label for="skipHeaderVariablesParsingCheckBox">Skip Variables Parsing</label>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 10px"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <table>
+                                                <tr>
+                                                    <td>
+                                                        <input asp-for="ShowHeaderInFirstPage" id="showHeaderInFirstPageCheckBox" type="checkbox" /><label for="showHeaderInFirstPageCheckBox">Show in First Page</label>
+                                                    </td>
+                                                    <td style="width: 20px"></td>
+                                                    <td>
+                                                        <input asp-for="ShowHeaderInOddPages" id="showHeaderInOddPagesCheckBox" type="checkbox" /><label for="showHeaderInOddPagesCheckBox">Show in Odd Pages</label>
+                                                    </td>
+                                                    <td style="width: 20px"></td>
+                                                    <td>
+                                                        <input asp-for="ShowHeaderInEvenPages" id="showHeaderInEvenPagesCheckBox" type="checkbox" /><label for="showHeaderInEvenPagesCheckBox">Show in Even Pages</label>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 10px"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <table>
+                                                <tr>
+                                                    <td>
+                                                        Wait:
+                                                    </td>
+                                                    <td style="width: 5px"></td>
+                                                    <td>
+                                                        <input asp-for="HeaderConversionDelay" id="headerWaitBeforeConvertTextBox" type="text" style="width:15px;" />
+                                                    </td>
+                                                    <td style="width: 5px"></td>
+                                                    <td>
+                                                        sec
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+
+            <tr>
+                <td>
+                    <table>
+                        <tr>
+                            <td style="font-weight: bold" colspan="2">
+                                HTML Footer Options
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height: 8px" colspan="2"></td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <table>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            <span style="font-weight:normal;"><input asp-for="FooterHtmlSource" id="footerUrlRadioButton" type="radio" value="Url" onclick="javascript: toggleFooterSource(true)"><label for="footerUrlRadioButton">Footer URL</label></span>
+                                                        </td>
+                                                        <td style="width: 50px"></td>
+                                                        <td>
+                                                            <span style="font-weight:normal;"><input asp-for="FooterHtmlSource" id="footerHtmlRadioButton" type="radio" value="Html" onclick="javascript: toggleFooterSource(false)"><label for="footerHtmlRadioButton">Footer HTML String</label></span>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 8px"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div id="footerHtmlPanel" style="display:none">
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td style="font-weight: bold">
+                                                                Footer HTML
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <textarea asp-for="FooterHtmlTextBox" id="footerHtmlTextBox" rows="2" cols="20" style="height:200px;width:500px;"></textarea>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="height: 10px"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="font-weight: bold">
+                                                                Base URL
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <input asp-for="FooterHtmlBaseUrlTextBox" id="footerHtmlBaseUrlTextBox" type="text" style="width:500px;" />
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div id="footerUrlPanel">
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td style="padding-bottom: 5px; font-weight: bold">
+                                                                Footer URL
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <input asp-for="FooterUrlTextBox" id="footerUrlTextBox" type="text" style="width:500px;" />
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 10px"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <table>
+                                                <tr>
+                                                    <td>
+                                                        <input asp-for="FooterEnabled" id="footerEnabledCheckBox" type="checkbox" /><label for="footerEnabledCheckBox">Footer Enabled</label>
+                                                    </td>
+                                                    <td style="width: 20px"></td>
+                                                    <td>
+                                                        Footer Height:
+                                                    </td>
+                                                    <td style="width: 5px"></td>
+                                                    <td>
+                                                        <input asp-for="FooterHeight" id="footerHeightTextBox" type="text" style="width:35px;" />
+                                                    </td>
+                                                    <td style="width: 5px"></td>
+                                                    <td>
+                                                        pt
+                                                    </td>
+                                                    <td style="width: 20px"></td>
+                                                    <td>
+                                                        <input asp-for="FitFooterHeight" id="fitFooterHeightCheckBox" type="checkbox" /><label for="fitFooterHeightCheckBox">Fit Content to Height</label>
+                                                    </td>
+                                                    <td style="width: 20px"></td>
+                                                    <td>
+                                                        Zoom:
+                                                    </td>
+                                                    <td style="width: 5px"></td>
+                                                    <td>
+                                                        <input asp-for="FooterZoom" type="text" id="footerZoomTextBox" style="width:35px;">
+                                                    </td>
+                                                    <td style="width: 5px"></td>
+                                                    <td>
+                                                        %
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 10px"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <table>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            <input asp-for="SkipFooterVariablesParsing" id="skipFooterVariablesParsingCheckBox" type="checkbox" /><label for="skipFooterVariablesParsingCheckBox">Skip Variables Parsing</label>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 10px"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <table>
+                                                <tr>
+                                                    <td>
+                                                        <input asp-for="ShowFooterInFirstPage" id="showFooterInFirstPageCheckBox" type="checkbox" /><label for="showFooterInFirstPageCheckBox">Show in First Page</label>
+                                                    </td>
+                                                    <td style="width: 20px"></td>
+                                                    <td>
+                                                        <input asp-for="ShowFooterInOddPages" id="showFooterInOddPagesCheckBox" type="checkbox" /><label for="showFooterInOddPagesCheckBox">Show in Odd Pages</label>
+                                                    </td>
+                                                    <td style="width: 20px"></td>
+                                                    <td>
+                                                        <input asp-for="ShowFooterInEvenPages" id="showFooterInEvenPagesCheckBox" type="checkbox" /><label for="showFooterInEvenPagesCheckBox">Show in Even Pages</label>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 10px"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <table>
+                                                <tr>
+                                                    <td>
+                                                        Wait:
+                                                    </td>
+                                                    <td style="width: 5px"></td>
+                                                    <td>
+                                                        <input asp-for="FooterConversionDelay" id="footerWaitBeforeConvertTextBox" type="text" style="width:15px;" />
+                                                    </td>
+                                                    <td style="width: 5px"></td>
+                                                    <td>
+                                                        sec
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="submit" id="buttonCreatePdf">Create PDF with Header and Footer</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>

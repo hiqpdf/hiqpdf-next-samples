@@ -1,0 +1,78 @@
+@model HiQPdf_Next_AspNetDemo.Models.AutoRepeatHtmlHeaderAndFooterViewModel
+@{
+    ViewBag.Title = "HTML to PDF - Auto Repeat Thead";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    SelectTreeViewNode("treeView_AutoRepeatHtmlHeaderAndFooter");
+</script>
+
+<form asp-action="ConvertToPdf" asp-controller="AutoRepeatHtmlHeaderAndFooter" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tbody>
+            <tr>
+                <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                    Auto Repeat HTML Table Header and Footer in PDF Pages
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    HiQPdf HTML to PDF Converter includes an option that can be enabled to automatically repeat the
+                    <code>&lt;thead&gt;</code> and <code>&lt;tfoot&gt;</code> sections of a table on every PDF page where the table is rendered.
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    HTML Code
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <textarea asp-for="HtmlCode" rows="2" cols="20" id="textBoxHtmlCode" style="height:270px;width:590px;"></textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 10px"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    HTML Code Base URL
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="BaseUrl" type="text" id="textBoxBaseUrl" style="width:590px;">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <input asp-for="RepeatTableHeaderFooter" id="repeatTableHeaderFooterCheckBox" type="checkbox"><label for="repeatTableHeaderFooterCheckBox">Repeat Table Header and Footer</label>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="submit" id="buttonCreatePdf">Create PDF</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>
+

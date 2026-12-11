@@ -1,0 +1,253 @@
+@model HiQPdf_Next_AspNetDemo.Models.AddBookmarksAndOpenActionViewModel
+@{
+    ViewBag.Title = "Add Bookmarks and Open Action to Generated PDF";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function toggleHtmlSource(convertUrl) {
+        var urlPanel = document.getElementById("panelUrl");
+        var htmlStringPanel = document.getElementById("panelHtmlCode");
+
+        if (convertUrl && urlPanel.style.display == "none") {
+            urlPanel.style.display = "block";
+            htmlStringPanel.style.display = "none";
+        }
+        else if (!convertUrl && htmlStringPanel.style.display == "none") {
+            urlPanel.style.display = "none";
+            htmlStringPanel.style.display = "block";
+        }
+    }
+
+    SelectTreeViewNode("treeView_AddBookmarksAndOpenAction");
+</script>
+
+<form asp-action="ConvertHtmlToPdf" asp-controller="AddBookmarksAndOpenAction" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tr>
+            <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                Add Bookmarks and Open Action to Generated PDF
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Use this demo to add bookmarks from code to the outline of the PDF document generated from HTML, after the bookmarks
+                created from the headings of the HTML document. A bookmark goes to a page at a given location and zoom, or opens a web
+                address, it can have child bookmarks and a bold, italic or colored title. The open action is executed by the viewer when
+                the document is opened: it goes to a page, runs a script, executes a viewer action or opens a web address.<br /><br />
+                The page numbers of the bookmarks and of the open action count the pages of a PDF document inserted before the
+                HTML content.
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <span style="font-weight:normal;"><input asp-for="UrlOrHtmlCode" id="radioButtonConvertUrl" type="radio" value="ConvertUrl" checked="checked" onclick="javascript: toggleHtmlSource(true)"><label for="radioButtonConvertUrl">Convert URL</label></span>
+                            </td>
+                            <td style="width: 50px"></td>
+                            <td>
+                                <span style="font-weight:normal;"><input asp-for="UrlOrHtmlCode" id="radioButtonConvertHtmlCode" type="radio" value="ConvertHtmlCode" onclick="javascript: toggleHtmlSource(false)"><label for="radioButtonConvertHtmlCode">Convert HTML Code</label></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <div id="panelUrl">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    URL
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="Url" type="text" id="textBoxUrl" style="width:590px;">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="panelHtmlCode" style="display:none">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: bold">
+                                    HTML
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <textarea asp-for="HtmlCode" rows="2" cols="20" id="textBoxHtmlCode" style="height:200px;width:590px;"></textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 10px"></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold">
+                                    Base URL
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="BaseUrl" type="text" id="textBoxBaseUrl" style="width:590px;">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: bold" colspan="2">
+                                Bookmarks
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height: 10px" colspan="2"></td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <input asp-for="GenerateDocumentOutline" id="generateDocumentOutlineCheckBox" type="checkbox"><label for="generateDocumentOutlineCheckBox">Bookmarks from the HTML Headings</label>
+                                            </td>
+                                            <td style="width: 10px"></td>
+                                            <td>
+                                                <input asp-for="AddBookmarks" id="addBookmarksCheckBox" type="checkbox"><label for="addBookmarksCheckBox">Bookmarks from Code</label>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td style="height: 8px" colspan="9"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <input asp-for="StyleBookmarks" id="styleBookmarksCheckBox" type="checkbox"><label for="styleBookmarksCheckBox">Styled Bookmark Titles</label>
+                                            </td>
+                                            <td style="width: 10px"></td>
+                                            <td>
+                                                <input asp-for="AddStartPdf" id="addStartPdfCheckBox" type="checkbox"><label for="addStartPdfCheckBox">Cover PDF before the HTML Content</label>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td style="height: 8px" colspan="9"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <input asp-for="ShowBookmarksPanel" id="showBookmarksPanelCheckBox" type="checkbox"><label for="showBookmarksPanelCheckBox">Show the Bookmarks Panel</label>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: bold" colspan="2">
+                                Open Action
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height: 10px" colspan="2"></td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                Action:
+                                            </td>
+                                            <td style="width: 10px"></td>
+                                            <td>
+                                                <select asp-for="OpenAction" id="openActionDropDownList"><option value="None">None</option><option value="SecondPage">Go to the Second Page</option><option value="ZoomedPage">Go to the First Page at 200%</option><option value="LastPage">Go to the Last Page (viewer action)</option><option value="JavaScript">Run a Script</option><option value="OpenUrl">Open a Web Address</option></select>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <button type="submit" name="convertToPdfButton" id="convertToPdfButton">Convert HTML to PDF</button>
+            </td>
+        </tr>
+    </table>
+</form>

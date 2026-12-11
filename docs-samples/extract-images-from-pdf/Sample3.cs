@@ -1,0 +1,1 @@
+pdfImagesExtractor.MaxPageCount = 0;

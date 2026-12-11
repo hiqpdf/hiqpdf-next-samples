@@ -1,0 +1,1 @@
+pdfToTextConverter.MarkPageBreaks = true;

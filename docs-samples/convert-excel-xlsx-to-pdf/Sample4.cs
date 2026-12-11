@@ -1,0 +1,1 @@
+excelToPdfConverter.KeepColumnWidths = true;

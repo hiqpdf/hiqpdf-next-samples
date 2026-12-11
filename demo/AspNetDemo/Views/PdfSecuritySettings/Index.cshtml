@@ -1,0 +1,218 @@
+@model HiQPdf_Next_AspNetDemo.Models.PdfSecuritySettingsViewModel
+@{
+    ViewBag.Title = "PDF Security Settings Demo ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function encryptionModeChanged() {
+        var encryptionModeDropDownList = document.getElementById("dropDownListEncryptionMode");
+        var encryptionLevelDropDownList = document.getElementById("dropDownListEncryptionLevel");
+        var encryptionMode = encryptionModeDropDownList.value;
+        var encryptionLevel = encryptionLevelDropDownList.value;
+
+        if (encryptionMode == "RC4" && encryptionLevel == "Very High")
+            encryptionLevelDropDownList.value = "High"; // very high mode not supported for RC4
+        if (encryptionMode == "AES" && encryptionLevel == "Low")
+            encryptionLevelDropDownList.value = "High"; // low mode not supported for AES
+    }
+
+    function allowFillFormsOptionChanged() {
+        var allowEditCheckBox = document.getElementById("checkBoxAllowEdit");
+        var allowEditAnnotationsCheckBox = document.getElementById("checkBoxAllowEditAnnotations");
+        var allowFillFormsCheckBox = document.getElementById("checkBoxAllowFillForms");
+
+        var allowFillForms = allowFillFormsCheckBox.checked;
+
+        if (!allowFillForms) {
+            allowEditCheckBox.checked = false;
+            allowEditAnnotationsCheckBox.checked = false;
+        }
+    }
+
+    function allowEditOptionChanged() {
+        var allowEditCheckBox = document.getElementById("checkBoxAllowEdit");
+        var allowFillFormsCheckBox = document.getElementById("checkBoxAllowFillForms");
+
+        var allowEdit = allowEditCheckBox.checked;
+
+        if (allowEdit)
+            allowFillFormsCheckBox.checked = true;
+    }
+
+    function allowEditAnnotationsOptionChanged() {
+        var allowEditAnnotationsCheckBox = document.getElementById("checkBoxAllowEditAnnotations");
+        var allowFillFormsCheckBox = document.getElementById("checkBoxAllowFillForms");
+
+        var allowEditAnnotations = allowEditAnnotationsCheckBox.checked;
+
+        if (allowEditAnnotations)
+            allowFillFormsCheckBox.checked = true;
+    }
+
+    SelectTreeViewNode("treeView_PdfSecuritySettings");
+</script>
+
+<form asp-action="ConvertToPdf" asp-controller="PdfSecuritySettings" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tbody>
+            <tr>
+                <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                    Set PDF Document Permissions and Passwords
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    In this demo you can see how to convert an URL or HTML file to a PDF and how to set the security of generated PDF document.
+                    You can set a password required to open the PDF document in a PDF viewer, a password to edit the PDF document permissions
+                    in a PDF Editor, you can enable or disable the PDF document printing, content copying, editing or filling PDF forms in a
+                    PDF viewer or editor, set the encryption mode and the encryption level of the PDF document.
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    URL
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="Url" type="text" id="textBoxUrl" style="width:590px;">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold">
+                    PDF Security Settings
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    Encryption Mode:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td style="width: 83px">
+                                    <select asp-for="EncryptionMode" id="dropDownListEncryptionMode" onchange="javascript:encryptionModeChanged()">
+                                        <option value="RC4">RC4</option>
+                                        <option value="AES">AES</option>
+                                    </select>
+                                </td>
+                                <td style="width: 10px"></td>
+                                <td>
+                                    Encryption Level:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <select asp-for="EncryptionLevel" id="dropDownListEncryptionLevel" onchange="javascript:encryptionModeChanged()">
+                                        <option value="Low">Low</option>
+                                        <option value="High">High</option>
+                                        <option value="Very High">Very High</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    Open Password:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="OpenPassword" type="text" id="textBoxOpenPassword" style="width:80px;">
+                                </td>
+                                <td style="width: 20px"></td>
+                                <td>
+                                    Permissions Password:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="PermissionsPassword" type="text" id="textBoxPermissionsPassword" style="width:80px;">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <input asp-for="AllowPrint" id="checkBoxAllowPrint" type="checkbox"><label for="checkBoxAllowPrint">Print</label>
+                                </td>
+                                <td style="width: 20px;"></td>
+                                <td>
+                                    <input asp-for="AllowCopy" id="checkBoxAllowCopy" type="checkbox"><label for="checkBoxAllowCopy">Copy</label>
+                                </td>
+                                <td style="width: 20px;"></td>
+                                <td>
+                                    <input asp-for="AllowEdit" id="checkBoxAllowEdit" type="checkbox" onclick="javascript: allowEditOptionChanged()"><label for="checkBoxAllowEdit">Edit</label>
+                                </td>
+                                <td style="width: 20px;"></td>
+                                <td>
+                                    <input asp-for="AllowEditAnnotations" id="checkBoxAllowEditAnnotations" type="checkbox" onclick="javascript: allowEditAnnotationsOptionChanged()"><label for="checkBoxAllowEditAnnotations">Annotations</label>
+                                </td>
+                                <td style="width: 20px;"></td>
+                                <td>
+                                    <input asp-for="AllowFillForms" id="checkBoxAllowFillForms" type="checkbox" onclick="javascript:allowFillFormsOptionChanged()"><label for="checkBoxAllowFillForms">Fill Forms</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 8px" colspan="9"></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="AllowHighResolutionPrinting" id="checkBoxAllowHighResolutionPrinting" type="checkbox"><label for="checkBoxAllowHighResolutionPrinting">Print High Resolution</label>
+                                </td>
+                                <td style="width: 20px;"></td>
+                                <td>
+                                    <input asp-for="AllowAssembling" id="checkBoxAllowAssembling" type="checkbox"><label for="checkBoxAllowAssembling">Assemble Document</label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="submit" name="buttonConvertToPdf" id="buttonConvertToPdf">Convert to PDF</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>

@@ -1,0 +1,194 @@
+@model HiQPdf_Next_AspNetDemo.Models.RetrieveConversionInfoViewModel
+@{
+    ViewBag.Title = "Retrieve HTML to PDF Conversion Information";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function toggleHtmlSource(convertUrl) {
+        var urlPanel = document.getElementById("panelUrl");
+        var htmlStringPanel = document.getElementById("panelHtmlCode");
+
+        if (convertUrl && urlPanel.style.display == "none") {
+            urlPanel.style.display = "block";
+            htmlStringPanel.style.display = "none";
+        }
+        else if (!convertUrl && htmlStringPanel.style.display == "none") {
+            urlPanel.style.display = "none";
+            htmlStringPanel.style.display = "block";
+        }
+    }
+
+    SelectTreeViewNode("treeView_RetrieveConversionInfo");
+</script>
+
+<form asp-action="ConvertHtmlToPdf" asp-controller="RetrieveConversionInfo" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tr>
+            <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                Retrieve HTML to PDF Conversion Information
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Use this demo to retrieve information about a HTML to PDF conversion after it completes: the number of pages generated
+                from the HTML content, the pages of the table of contents and of the external PDF documents inserted before and after
+                it, the total number of pages and the zoom at which the HTML content was drawn. The information is written in a page
+                added to the generated document with the PDF editor.<br /><br />
+                The zoom is lowered when the browser window grows to the width of the content or when the content is scaled to fit the
+                page width.
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <span style="font-weight:normal;"><input asp-for="UrlOrHtmlCode" id="radioButtonConvertUrl" type="radio" value="ConvertUrl" checked="checked" onclick="javascript: toggleHtmlSource(true)"><label for="radioButtonConvertUrl">Convert URL</label></span>
+                            </td>
+                            <td style="width: 50px"></td>
+                            <td>
+                                <span style="font-weight:normal;"><input asp-for="UrlOrHtmlCode" id="radioButtonConvertHtmlCode" type="radio" value="ConvertHtmlCode" onclick="javascript: toggleHtmlSource(false)"><label for="radioButtonConvertHtmlCode">Convert HTML Code</label></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <div id="panelUrl">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    URL
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="Url" type="text" id="textBoxUrl" style="width:590px;">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="panelHtmlCode" style="display:none">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: bold">
+                                    HTML
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <textarea asp-for="HtmlCode" rows="2" cols="20" id="textBoxHtmlCode" style="height:200px;width:590px;"></textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 10px"></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold">
+                                    Base URL
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="BaseUrl" type="text" id="textBoxBaseUrl" style="width:590px;">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: bold" colspan="2">
+                                Conversion Options
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height: 10px" colspan="2"></td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <input asp-for="GenerateTableOfContents" id="generateTableOfContentsCheckBox" type="checkbox"><label for="generateTableOfContentsCheckBox">Generate a Table of Contents</label>
+                                            </td>
+                                            <td style="width: 10px"></td>
+                                            <td>
+                                                <input asp-for="AddStartPdf" id="addStartPdfCheckBox" type="checkbox"><label for="addStartPdfCheckBox">Insert a PDF Document before the HTML Content</label>
+                                            </td>
+                                            <td style="width: 10px"></td>
+                                            <td>
+                                                <input asp-for="AddEndPdf" id="addEndPdfCheckBox" type="checkbox"><label for="addEndPdfCheckBox">Add a PDF Document after the HTML Content</label>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td style="height: 8px" colspan="9"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                Information Page:
+                                            </td>
+                                            <td style="width: 10px"></td>
+                                            <td>
+                                                <select asp-for="InfoPagePosition" id="infoPagePositionDropDownList"><option value="End">At the End of the Document</option><option value="Start">At the Start of the Document</option><option value="None">Not Added</option></select>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <button type="submit" name="convertToPdfButton" id="convertToPdfButton">Convert HTML to PDF</button>
+            </td>
+        </tr>
+    </table>
+</form>

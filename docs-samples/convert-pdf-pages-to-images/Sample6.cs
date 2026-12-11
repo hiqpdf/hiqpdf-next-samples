@@ -1,0 +1,1 @@
+pdfToImageConverter.MaxPageCount = 0;

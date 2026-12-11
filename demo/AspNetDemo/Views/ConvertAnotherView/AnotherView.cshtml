@@ -1,0 +1,21 @@
+@model HiQPdf_Next_AspNetDemo.Models.ConvertAnotherViewViewModel
+@{
+    ViewBag.Title = "Another Application View";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<table style="width:800px">
+    <tr>
+        <td style="width:75px">
+            <img alt="" style="width: 75px" src="img/banner.png" />
+        </td>
+        <td style="font-weight:bold; font-size : 22px">
+            Another View
+        </td>
+    </tr>
+</table>
+<p>
+    The transferred data value:
+</p>
+<h2 style="color:navy">
+    @Html.Encode(Model?.DataValue ?? "Data value is not set")
+</h2>

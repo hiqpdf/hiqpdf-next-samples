@@ -1,0 +1,11 @@
+PdfDocumentCreateSettings settings = new PdfDocumentCreateSettings
+{
+    PageSize = PdfPageSize.A4,
+    PageOrientation = PdfPageOrientation.Portrait,
+    Margins = new PdfMargins(36, 36, 36, 36),
+    PdfStandard = PdfStandard.PdfUa2PdfA4,
+    Language = "en-US"
+};
+using PdfDocument pdfDocument = new PdfDocument(settings);
+pdfDocument.Properties.Title = "Accessibility and Archival Demo";
+pdfDocument.Viewer.DisplayDocTitle = true;

@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "HiQPdf_Next_AspNetDemo": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "applicationUrl": "http://localhost:28100",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

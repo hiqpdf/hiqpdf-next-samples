@@ -1,0 +1,182 @@
+@model HiQPdf_Next_AspNetDemo.Models.CookiesViewModel
+@{
+    ViewBag.Title = "Set HTTP Cookies Demo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    SelectTreeViewNode("treeView_SetHttpCookies");
+</script>
+
+<form asp-action="ConvertToPdf" asp-controller="Cookies" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tbody>
+            <tr>
+                <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                    Add Cookies to HTML Page Request
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    In this demo, you will learn how to set HTTP cookies in the HTTP request for the HTML page you want to convert.
+                    <br /><br />
+                    A valid cookie name and a RFC 6265-encoded value must be provided.
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    URL
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="Url" id="textBoxUrl" type="text" style="width:590px;" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: bold" colspan="2">
+                                    HTTP Cookies
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 10px" colspan="2"></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 20px"></td>
+                                <td>
+                                    <table>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    Name:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Cookie1Name" id="cookie1NameTextBox" type="text" style="width:145px;" />
+                                                </td>
+                                                <td style="width: 50px"></td>
+                                                <td>
+                                                    Value:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Cookie1Value" id="cookie1ValueTextBox" type="text" style="width:165px;" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="height: 10px" colspan="7"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Name:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Cookie2Name" id="cookie2NameTextBox" type="text" style="width:145px;" />
+                                                </td>
+                                                <td style="width: 50px"></td>
+                                                <td>
+                                                    Value:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Cookie2Value" id="cookie2ValueTextBox" type="text" style="width:165px;" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="height: 10px" colspan="7"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Name:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Cookie3Name" id="cookie3NameTextBox" type="text" style="width:145px;" />
+                                                </td>
+                                                <td style="width: 50px"></td>
+                                                <td>
+                                                    Value:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Cookie3Value" id="cookie3ValueTextBox" type="text" style="width:165px;" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="height: 10px" colspan="7"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Name:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Cookie4Name" id="cookie4NameTextBox" type="text" style="width:145px;" />
+                                                </td>
+                                                <td style="width: 50px"></td>
+                                                <td>
+                                                    Value:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Cookie4Value" id="cookie4ValueTextBox" type="text" style="width:165px;" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="height: 10px" colspan="7"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Name:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Cookie5Name" id="cookie5NameTextBox" type="text" style="width:145px;" />
+                                                </td>
+                                                <td style="width: 50px"></td>
+                                                <td>
+                                                    Value:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Cookie5Value" id="cookie5ValueTextBox" type="text" style="width:165px;" />
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 30px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="submit" id="buttonCreatePdf">Create PDF</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>

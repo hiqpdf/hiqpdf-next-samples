@@ -1,0 +1,224 @@
+@model HiQPdf_Next_AspNetDemo.Models.GetAndPostViewModel
+@{
+    ViewBag.Title = "GET and POST Requests Demo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    SelectTreeViewNode("treeView_GetAndPost");
+</script>
+
+<form asp-action="ConvertToPdf" asp-controller="GetAndPost" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tbody>
+            <tr>
+                <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                    Access a HTML Page Using GET and POST HTTP Methods
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    In this demo, you will learn how to set GET and POST parameters of the HTTP request for the HTML page you want to convert.
+                    <br /><br />
+                    By default the converter automatically applies application/x-www-form-urlencoded
+                    encoding to the POST field names and values when building the POST request body.
+                    If the names and values are already encoded by the caller, the automatic encoding
+                    can be disabled by setting the EncodeHttpPostFields property of the converter to false.
+                    The parameters transmitted in query string when using the GET method must still be
+                    URL-encoded by the caller.
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    URL
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="Url" id="textBoxUrl" type="text" style="width:590px;" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: bold" colspan="2">
+                                    HTTP Method
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 10px" colspan="2"></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 20px"></td>
+                                <td>
+                                    <table>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <span style="font-weight:normal;"><input asp-for="HttpMethod" id="getMethodRadioButton" type="radio" value="Get"><label for="getMethodRadioButton">GET</label></span>
+                                                </td>
+                                                <td style="width: 30px"></td>
+                                                <td>
+                                                    <span style="font-weight:normal;"><input asp-for="HttpMethod" id="postMethodRadioButton" type="radio" value="Post"><label for="postMethodRadioButton">POST</label></span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: bold" colspan="2">
+                                    Parameters
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 10px" colspan="2"></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 20px"></td>
+                                <td>
+                                    <table>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    Name:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Param1Name" id="param1NameTextBox" type="text" style="width:145px;" />
+                                                </td>
+                                                <td style="width: 50px"></td>
+                                                <td>
+                                                    Value:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Param1Value" id="param1ValueTextBox" type="text" style="width:165px;" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="height: 10px" colspan="7"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Name:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Param2Name" id="param2NameTextBox" type="text" style="width:145px;" />
+                                                </td>
+                                                <td style="width: 50px"></td>
+                                                <td>
+                                                    Value:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Param2Value" id="param2ValueTextBox" type="text" style="width:165px;" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="height: 10px" colspan="7"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Name:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Param3Name" id="param3NameTextBox" type="text" style="width:145px;" />
+                                                </td>
+                                                <td style="width: 50px"></td>
+                                                <td>
+                                                    Value:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Param3Value" id="param3ValueTextBox" type="text" style="width:165px;" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="height: 10px" colspan="7"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Name:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Param4Name" id="param4NameTextBox" type="text" style="width:145px;" />
+                                                </td>
+                                                <td style="width: 50px"></td>
+                                                <td>
+                                                    Value:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Param4Value" id="param4ValueTextBox" type="text" style="width:165px;" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="height: 10px" colspan="7"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Name:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Param5Name" id="param5NameTextBox" type="text" style="width:145px;" />
+                                                </td>
+                                                <td style="width: 50px"></td>
+                                                <td>
+                                                    Value:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Param5Value" id="param5ValueTextBox" type="text" style="width:165px;" />
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 30px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="submit" id="buttonCreatePdf">Create PDF</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>

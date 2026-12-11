@@ -1,0 +1,24 @@
+<Project>
+  <!-- Several platform and framework projects share this folder: each one keeps its own
+       obj and bin, set before the SDK is imported. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>obj\Linux_net8.0\</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin\Linux_net8.0\</BaseOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**;publish/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Linux x64 -->
+    <PackageReference Include="HiQPdf.Next.Linux" Version="19.1.0" />
+  </ItemGroup>
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

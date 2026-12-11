@@ -1,0 +1,286 @@
+@model HiQPdf_Next_AspNetDemo.Models.ConvertHtmlToImageViewModel
+@{
+    ViewBag.Title = "Convert HTML to Image";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function toggleHtmlSource(convertUrl) {
+        var urlPanel = document.getElementById("panelUrl");
+        var htmlStringPanel = document.getElementById("panelHtmlCode");
+
+        if (convertUrl && urlPanel.style.display == "none") {
+            urlPanel.style.display = "block";
+            htmlStringPanel.style.display = "none";
+        }
+        else if (!convertUrl && htmlStringPanel.style.display == "none") {
+            urlPanel.style.display = "none";
+            htmlStringPanel.style.display = "block";
+        }
+    }
+
+    function toggleWaitTimePanel(triggerMode) {
+        var panelEnabled = triggerMode == "Auto";
+        var waitTimePanel = document.getElementById("panelWaitTime");
+
+        if (panelEnabled)
+            waitTimePanel.style.display = "block";
+        else
+            waitTimePanel.style.display = "none";
+    }
+
+    SelectTreeViewNode("treeView_ConvertHtmlToImage");
+</script>
+
+<form asp-action="ConvertToImage" asp-controller="ConvertHtmlToImage" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tbody>
+            <tr>
+                <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                    Convert HTML to Image
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    In this demo you can convert an URL or a HTML code to an image. You can select the
+                    image format (PNG, JPG, WEBP), the browser width and height in pixels,
+                    you can choose to capture the entire HTML page, set the wait before conversion delay and
+                    the HTML load timeout.
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span style="font-weight:bold;"><input asp-for="UrlOrHtmlCode" id="radioButtonConvertUrl" type="radio" value="ConvertUrl" onclick="javascript: toggleHtmlSource(true)"><label for="radioButtonConvertUrl">Convert URL</label></span>
+                                </td>
+                                <td style="width: 50px"></td>
+                                <td>
+                                    <span style="font-weight:bold;"><input asp-for="UrlOrHtmlCode" id="radioButtonConvertHtmlCode" type="radio" value="ConvertHtmlCode" onclick="javascript: toggleHtmlSource(false)"><label for="radioButtonConvertHtmlCode">Convert HTML Code</label></span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <div id="panelUrl">
+
+                        <table cellpadding="0" cellspacing="0">
+                            <tbody>
+                                <tr>
+                                    <td style="padding-bottom: 5px">
+                                        URL
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <input asp-for="Url" id="textBoxUrl" type="text" style="width:590px;" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <div id="panelHtmlCode" style="display:none">
+
+                        <table cellpadding="0" cellspacing="0">
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        HTML
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <textarea asp-for="HtmlCode" id="textBoxHtmlCode" rows="2" cols="20" style="height:200px;width:590px;"></textarea>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="height: 10px"></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        Base URL
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <input asp-for="BaseUrl" id="textBoxBaseUrl" type="text" style="width:590px;" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold">
+                    Settings
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td style="width: 96px">
+                                    Image Format:
+                                </td>
+                                <td style="width: 8px"></td>
+                                <td style="width: 103px">
+                                    <select asp-for="ImageFormat" id="dropDownListImageFormat">
+                                        <option value="PNG">Png</option>
+                                        <option value="JPG">Jpg</option>
+                                        <option value="WEBP">Webp</option>
+                                    </select>
+                                </td>
+                                <td style="width: 50px"></td>
+                                <td>
+                                    Resolution:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="Resolution" id="textBoxResolution" type="text" style="width:35px;" />
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    dpi
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    Browser Width:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="BrowserWidth" id="textBoxBrowserWidth" type="text" style="width:35px;" />
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    px
+                                </td>
+                                <td style="width: 50px"></td>
+                                <td>
+                                    Browser Height:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="BrowserHeight" id="textBoxBrowserHeight" type="text" style="width:35px;" />
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    px
+                                </td>
+                                <td style="width: 30px"></td>
+                                <td>
+                                    <input asp-for="AutoResizeViewerHeight" id="autoResizeViewerHeightCheckBox" type="checkbox" /><label for="autoResizeViewerHeightCheckBox">Auto Resize Height</label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <input asp-for="ConvertEntirePage" id="conevertEntirePageCheckBox" type="checkbox" /><label for="conevertEntirePageCheckBox">Capture Entire Page</label>
+                                </td>
+                                <td style="width: 20px"></td>
+                                <td>
+                                    Capture Mode:
+                                </td>
+                                <td style="width: 10px"></td>
+                                <td>
+                                    <select asp-for="ConvertEntirePageMode" id="convertEntirePageModeDropDownList">
+                                        <option value="Browser">Browser</option>
+                                        <option value="Custom">Custom</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    Wait Before Convert:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="WaitTime" id="textBoxWaitTime" type="text" style="width:30px;" />
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    sec
+                                </td>
+                                <td style="width: 20px"></td>
+                                <td>
+                                    HTML Load Timeout:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="LoadHtmlTimeout" id="textBoxLoadHtmlTimeout" type="text" style="width:30px;" />
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    sec
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="submit" id="buttonConvertToImage">Convert to Image</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>

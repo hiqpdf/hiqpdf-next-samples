@@ -1,0 +1,232 @@
+@model HiQPdf_Next_AspNetDemo.Models.CreatePdfUaAndPdfAViewModel
+@{
+    ViewBag.Title = "Create PDF/UA and PDF/A Compliant Documents Demo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function toggleHtmlSource(convertUrl) {
+        var urlPanel = document.getElementById("panelUrl");
+        var htmlStringPanel = document.getElementById("panelHtmlCode");
+
+        if (convertUrl && urlPanel.style.display == "none") {
+            urlPanel.style.display = "block";
+            htmlStringPanel.style.display = "none";
+        }
+        else if (!convertUrl && htmlStringPanel.style.display == "none") {
+            urlPanel.style.display = "none";
+            htmlStringPanel.style.display = "block";
+        }
+    }
+
+    SelectTreeViewNode("treeView_CreatePdfUaAndPdfA");
+</script>
+
+<form asp-action="ConvertToPdf" asp-controller="CreatePdfUaAndPdfA" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tbody>
+            <tr>
+                <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                    Create PDF/UA and PDF/A Compliant Documents
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    In this demo you can learn how to automatically create PDF documents compliant with PDF standards for accessibility and archiving.
+                    You can generate PDF documents compliant with PDF/UA-1, PDF/UA-2, Well-Tagged PDF 1.0, PDF/A-2, PDF/A-3, PDF/A-4, or combinations of standards.
+                    The PDF/UA documents are accessible to screen readers and assistive technologies, as the European Accessibility Act requires for the
+                    documents that businesses deliver to consumers, such as invoices, statements and contracts. Well-Tagged PDF 1.0 is the PDF Association
+                    specification for accessible and reusable PDF 2.0 documents, based on PDF/UA-2.
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span style="font-weight:bold;"><input asp-for="UrlOrHtmlCode" id="radioButtonConvertUrl" type="radio" value="ConvertUrl" onclick="javascript: toggleHtmlSource(true)"><label for="radioButtonConvertUrl">Convert URL</label></span>
+                                </td>
+                                <td style="width: 50px"></td>
+                                <td>
+                                    <span style="font-weight:bold;"><input asp-for="UrlOrHtmlCode" id="radioButtonConvertHtmlCode" type="radio" value="ConvertHtmlCode" onclick="javascript: toggleHtmlSource(false)"><label for="radioButtonConvertHtmlCode">Convert HTML Code</label></span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <div id="panelUrl">
+                        <table cellpadding="0" cellspacing="0">
+                            <tbody>
+                                <tr>
+                                    <td style="padding-bottom: 5px">
+                                        URL
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <input asp-for="Url" type="text" id="textBoxUrl" style="width:590px;">
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="panelHtmlCode" style="display:none">
+
+                        <table cellpadding="0" cellspacing="0">
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        HTML
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <textarea asp-for="HtmlCode" rows="2" cols="20" id="textBoxHtmlCode" style="height:200px;width:590px;"></textarea>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="height: 10px"></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        Base URL
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <input asp-for="BaseUrl" type="text" id="textBoxBaseUrl" style="width:590px;">
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold">
+                    PDF Compliance
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    Standard:
+                                </td>
+                                <td style="width: 10px"></td>
+                                <td>
+                                    <select asp-for="PdfStandard" id="pdfStandardDropDownList">
+                                        <option value="None">None</option>
+
+                                        <optgroup label="PDF/UA">
+                                            <option value="PdfUa1">PDF/UA-1</option>
+                                            <option value="PdfUa2">PDF/UA-2</option>
+                                        </optgroup>
+
+                                        <optgroup label="PDF/A-2">
+                                            <option value="PdfA2b">PDF/A-2b</option>
+                                            <option value="PdfA2a">PDF/A-2a</option>
+                                            <option value="PdfUa1PdfA2b">PDF/UA-1 + PDF/A-2b</option>
+                                            <option value="PdfUa1PdfA2a">PDF/UA-1 + PDF/A-2a</option>
+                                            <option value="PdfUa2PdfA2b">PDF/UA-2 + PDF/A-2b</option>
+                                            <option value="PdfUa2PdfA2a">PDF/UA-2 + PDF/A-2a</option>
+                                        </optgroup>
+
+                                        <optgroup label="PDF/A-3">
+                                            <option value="PdfA3b">PDF/A-3b</option>
+                                            <option value="PdfA3u">PDF/A-3u</option>
+                                            <option value="PdfA3a">PDF/A-3a</option>
+                                            <option value="PdfUa1PdfA3a">PDF/UA-1 + PDF/A-3a</option>
+                                        </optgroup>
+
+                                        <optgroup label="PDF/A-4">
+                                            <option value="PdfA4">PDF/A-4</option>
+                                            <option value="PdfUa2PdfA4">PDF/UA-2 + PDF/A-4</option>
+                                        </optgroup>
+
+                                        <optgroup label="PDF/A-4f">
+                                            <option value="PdfA4f">PDF/A-4f</option>
+                                            <option value="PdfUa2PdfA4f">PDF/UA-2 + PDF/A-4f</option>
+                                        </optgroup>
+
+                                        <optgroup label="Well-Tagged PDF 1.0">
+                                            <option value="Wtpdf1">WTPDF 1.0 (accessibility and reuse, with PDF/UA-2)</option>
+                                            <option value="Wtpdf1PdfA4">WTPDF 1.0 + PDF/A-4</option>
+                                            <option value="Wtpdf1PdfA4f">WTPDF 1.0 + PDF/A-4f</option>
+                                        </optgroup>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 30px"></td>
+            </tr>
+        <tr>
+            <td>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: bold" colspan="2">
+                                Document Options
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height: 10px" colspan="2"></td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                Document Language (empty for the language of the HTML page):
+                                            </td>
+                                            <td style="width: 10px"></td>
+                                            <td>
+                                                <input asp-for="DocumentLanguage" type="text" id="documentLanguageTextBox" style="width:80px;" placeholder="en-US">
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 12px"></td>
+        </tr>
+            <tr>
+                <td>
+                    <button type="submit" id="buttonCreatePdf">Create PDF</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>

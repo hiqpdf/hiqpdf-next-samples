@@ -1,0 +1,189 @@
+@model HiQPdf_Next_AspNetDemo.Models.HtmlToMarkdownViewModel
+@{
+    ViewBag.Title = "Convert HTML to Markdown";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function toggleHtmlSource(convertUrl) {
+        var urlPanel = document.getElementById("panelUrl");
+        var htmlStringPanel = document.getElementById("panelHtmlCode");
+
+        if (convertUrl && urlPanel.style.display == "none") {
+            urlPanel.style.display = "block";
+            htmlStringPanel.style.display = "none";
+        }
+        else if (!convertUrl && htmlStringPanel.style.display == "none") {
+            urlPanel.style.display = "none";
+            htmlStringPanel.style.display = "block";
+        }
+    }
+
+
+    SelectTreeViewNode("treeView_HtmlToMarkdown_Demo");
+</script>
+
+<form asp-action="ConvertToMarkdown" asp-controller="HtmlToMarkdown" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tbody>
+            <tr>
+                <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                    Convert HTML to Markdown
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    In this demo you can convert an URL or a HTML code to Markdown text. The headings, paragraphs, lists,
+                    tables, code, links and images of the HTML document are written with the Markdown syntax.
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span style="font-weight:bold;"><input asp-for="UrlOrHtmlCode" id="radioButtonConvertUrl" type="radio" value="ConvertUrl" onclick="javascript: toggleHtmlSource(true)"><label for="radioButtonConvertUrl">Convert URL</label></span>
+                                </td>
+                                <td style="width: 50px"></td>
+                                <td>
+                                    <span style="font-weight:bold;"><input asp-for="UrlOrHtmlCode" id="radioButtonConvertHtmlCode" type="radio" value="ConvertHtmlCode" onclick="javascript: toggleHtmlSource(false)"><label for="radioButtonConvertHtmlCode">Convert HTML Code</label></span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <div id="panelUrl">
+
+                        <table cellpadding="0" cellspacing="0">
+                            <tbody>
+                                <tr>
+                                    <td style="padding-bottom: 5px">
+                                        URL
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <input asp-for="Url" id="textBoxUrl" type="text" style="width:590px;" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <div id="panelHtmlCode" style="display:none">
+
+                        <table cellpadding="0" cellspacing="0">
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        HTML
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <textarea asp-for="HtmlCode" id="textBoxHtmlCode" rows="2" cols="20" style="height:200px;width:590px;"></textarea>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="height: 10px"></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        Base URL
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <input asp-for="BaseUrl" id="textBoxBaseUrl" type="text" style="width:590px;" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold">
+                    Settings
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td style="width: 20px"></td>
+                                <td>
+                                    <input asp-for="IncludeLinks" id="includeLinksCheckBox" type="checkbox"><label for="includeLinksCheckBox">Include links</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 8px" colspan="2"></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 20px"></td>
+                                <td>
+                                    Images: <select asp-for="ImageMode" id="imageModeDropDownList"><option value="Link">Link</option><option value="None">None</option><option value="KeepSource">Keep source</option><option value="Embed">Embed</option></select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 8px" colspan="2"></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 20px"></td>
+                                <td>
+                                    Browser Width: <input asp-for="BrowserWidth" id="textBoxBrowserWidth" type="text" style="width:40px;" /> px
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 8px" colspan="2"></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 20px"></td>
+                                <td>
+                                    Wait Before Convert: <input asp-for="WaitTime" id="textBoxWaitTime" type="text" style="width:30px;" /> sec
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 8px" colspan="2"></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 20px"></td>
+                                <td>
+                                    Load HTML Timeout: <input asp-for="LoadHtmlTimeout" id="textBoxLoadHtmlTimeout" type="text" style="width:30px;" /> sec
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="submit" id="buttonConvertToMarkdown">Convert to Markdown</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>

@@ -1,0 +1,24 @@
+<Project>
+  <!-- Several platform and framework projects share this folder: each one keeps its own
+       obj and bin, set before the SDK is imported. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>obj\MultiPlatform_net8.0\</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin\MultiPlatform_net8.0\</BaseOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk.Web" />
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**;publish/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The HiQPdf API on the Chromium engine of HiQPdf Next -->
+    <!-- Windows x64 -->
+    <PackageReference Include="HiQPdf.Windows" Version="19.1.0" />
+    <!-- Linux x64 -->
+    <PackageReference Include="HiQPdf.Linux" Version="19.1.0" />
+  </ItemGroup>
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk.Web" />
+</Project>

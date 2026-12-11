@@ -1,0 +1,1 @@
+excelToPdfConverter.PdfDocumentOptions.UsePrintSettingsFromExcel = false;

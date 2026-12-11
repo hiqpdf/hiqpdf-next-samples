@@ -1,0 +1,1 @@
+pdfToTextConverter.MaxPageCount = 10;

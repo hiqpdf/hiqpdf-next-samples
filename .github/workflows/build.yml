@@ -1,0 +1,27 @@
+name: build
+on: [push, pull_request]
+jobs:
+  solutions:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platforms: "Windows Windows.Arm64 MultiPlatform MultiPlatform.Arm64"
+          - os: ubuntu-latest
+            platforms: "Linux Linux.Arm64"
+          - os: macos-latest
+            platforms: "MacOS"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build the quickstarts and the demo applications of each platform
+        shell: bash
+        run: |
+          for p in ${{ matrix.platforms }}; do
+            echo "== HiQPdf.Next.Samples.$p.sln"
+            dotnet build "HiQPdf.Next.Samples.$p.sln" -c Release --nologo || exit 1
+          done

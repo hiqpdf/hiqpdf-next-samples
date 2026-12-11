@@ -1,0 +1,1 @@
+markdownToPdfConverter.PdfDocumentOptions.FitWideContentToPage = true;

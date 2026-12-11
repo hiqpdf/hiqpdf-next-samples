@@ -1,0 +1,2 @@
+excelToPdfConverter.PdfDocumentOptions.UsePageSettingsFromExcel = true;
+excelToPdfConverter.PdfDocumentOptions.UseFirstWorksheetPageSettings = true;

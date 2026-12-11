@@ -1,0 +1,1 @@
+pdfToTextConverter.TextLayout = PdfToTextLayout.Original;

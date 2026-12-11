@@ -1,0 +1,232 @@
+@model HiQPdf_Next_AspNetDemo.Models.RetrieveHtmlElementPositionsViewModel
+@{
+    ViewBag.Title = "Retrieve HTML Element Positions in PDF";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function toggleHtmlSource(convertUrl) {
+        var urlPanel = document.getElementById("urlPanel");
+        var htmlStringPanel = document.getElementById("htmlStringPanel");
+
+        if (convertUrl && urlPanel.style.display == "none") {
+            urlPanel.style.display = "block";
+            htmlStringPanel.style.display = "none";
+        }
+        else if (!convertUrl && htmlStringPanel.style.display == "none") {
+            urlPanel.style.display = "none";
+            htmlStringPanel.style.display = "block";
+        }
+    }
+
+    SelectTreeViewNode("treeView_RetrieveHtmlElementPositionsInPdf");
+</script>
+
+<form asp-action="ConvertHtmlToPdf" asp-controller="RetrieveHtmlElementPositionsInPdf" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tr>
+            <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                Retrieve HTML Element Positions in PDF
+            </td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                Use this demo to convert an HTML page to PDF and select the HTML elements for which
+                                to retrieve their position in the PDF by entering a CSS selector.
+                                You can either provide a page URL or paste HTML code, optionally with a base URL.
+                                The selected elements will be highlighted in the PDF using rectangle annotations in different colors, based on the tag type.
+                                h1, h2, h3 and h4 tags have special colors assigned, while all other selected tags are highlighted in red by default.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height: 8px"></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <span style="font-weight:normal;"><input asp-for="HtmlPageSource" id="convertHtmlRadioButton" type="radio" value="Html" onclick="javascript:toggleHtmlSource(false)"><label for="convertHtmlRadioButton">Convert HTML with Base URL</label></span>
+                                            </td>
+                                            <td style="width: 50px"></td>
+                                            <td>
+                                                <span style="font-weight:normal;"><input asp-for="HtmlPageSource" id="convertUrlRadioButton" type="radio" value="Url" onclick="javascript:toggleHtmlSource(true)"><label for="convertUrlRadioButton">Convert URL or Local File</label></span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height: 8px"></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div id="htmlStringPanel">
+                                    <table>
+                                        <tbody>
+                                            <tr>
+                                                <td style="font-weight: bold">
+                                                    HTML String to Convert
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <textarea asp-for="HtmlString" rows="2" cols="20" id="htmlStringTextBox" style="height:450px;width:500px;"></textarea>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="height: 10px"></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-weight: bold">
+                                                    Base URL
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <input asp-for="BaseUrl" type="text" id="baseUrlTextBox" style="width:500px;">
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+
+                                <div id="urlPanel" style="display:none">
+                                    <table>
+                                        <tbody>
+                                            <tr>
+                                                <td style="padding-bottom: 5px; font-weight: bold" colspan="3">
+                                                    HTML Page to Convert URL
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <input asp-for="Url" type="text" id="urlTextBox" style="width:500px;">
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height: 8px"></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td style="font-weight: bold" colspan="2">
+                                                Retrieve HTML Elements Info Options
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="height: 10px" colspan="2"></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="width: 20px"></td>
+                                            <td>
+                                                <table>
+                                                    <tr>
+                                                        <td>
+                                                            CSS Selector:
+                                                        </td>
+                                                        <td style="width: 5px"></td>
+                                                        <td>
+                                                            <input asp-for="RetrieveElementsInfoSelector" type="text" id="retrieveElementsInfoSelectorTextBox" style="width:375px;">
+                                                        </td>
+                                                    </tr>
+                                                                                            <tr>
+                                                                                                <td style="height: 8px" colspan="3"></td>
+                                                                                            </tr>
+                                                                                            <tr>
+                                                                                                <td colspan="3">
+                                                                                                    <input asp-for="HideElements" id="hideElementsCheckBox" type="checkbox"><label for="hideElementsCheckBox">Hide the Elements Matching:</label> <input asp-for="HiddenElementsSelector" type="text" id="hiddenElementsSelectorTextBox" style="width:100px;">
+                                                                                                </td>
+                                                                                            </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="height: 10px" colspan="2"></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="width: 20px"></td>
+                                            <td>
+                                                <table>
+                                                    <tr>
+                                                        <td>
+                                                            <input asp-for="EnableElementsInfoSelector" id="enableElementsInfoSelectorCheckBox" type="checkbox"><label for="enableElementsInfoSelectorCheckBox">Enable CSS Selector</label>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="height: 10px" colspan="2"></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="width: 20px"></td>
+                                            <td>
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>
+                                                                <input asp-for="GenerateToc" id="generateTocCheckBox" type="checkbox"><label for="generateTocCheckBox">Create Table of Contents</label>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="height: 10px" colspan="2"></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="width: 20px"></td>
+                                            <td>
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>
+                                                                Wait Before Convert :
+                                                            </td>
+                                                            <td style="width: 5px"></td>
+                                                            <td>
+                                                                <input asp-for="WaitBeforeConvert" type="text" id="conversionDelayTextBox" style="width:30px;">
+                                                            </td>
+                                                            <td style="width: 5px"></td>
+                                                            <td>
+                                                                sec
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height: 8px"></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="submit" name="convertToPdfButton" id="convertToPdfButton">Convert HTML to PDF</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+    </table>
+</form>

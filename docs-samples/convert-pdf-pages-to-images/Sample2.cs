@@ -1,0 +1,1 @@
+pdfToImageConverter.ColorSpace = PdfPageImageColorSpace.RGB;

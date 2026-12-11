@@ -1,0 +1,78 @@
+@model HiQPdf_Next_AspNetDemo.Models.PdfPageBreaksControlViewModel
+@{
+    ViewBag.Title = "HTML to PDF - PDF Page Breaks Control";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    SelectTreeViewNode("treeView_PdfPageBreaksControl");
+</script>
+
+<form asp-action="ConvertToPdf" asp-controller="PdfPageBreaksControl" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tbody>
+            <tr>
+                <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                    Control Page Breaks in PDF Using CSS in HTML
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    In this demo you learn how to control the page breaks in the generated PDF document
+                    using CSS styles. There are 3 styles controlling the page breaks that can be applied
+                    to a HTML document:<br>
+                    <br>
+                    'page-break-before : always' style forces a page break in PDF right before the box
+                    where the element is rendered<br>
+                    'page-break-after : always' style forces a page break in PDF right after the box
+                    where the element is rendered<br>
+                    'page-break-inside : avoid' style will make the converter to generate the PDF such
+                    that the element with this style is not cut between PDF pages if possible
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    HTML Code
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <textarea asp-for="HtmlCode" id="textBoxHtmlCode" rows="2" cols="20" style="height:270px;width:590px;"></textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 10px"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    HTML Code Base URL
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="BaseUrl" id="textBoxBaseUrl" type="text" style="width:590px;" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="submit" id="buttonCreatePdf">Create PDF</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>
+

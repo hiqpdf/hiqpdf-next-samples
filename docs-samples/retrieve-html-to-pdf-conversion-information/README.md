@@ -1,0 +1,10 @@
+# Retrieve HTML to PDF Conversion Information
+
+After a conversion completes, the ConversionInfo property of HtmlToPdf holds a HtmlToPdfConversionInfo object with the number of pages generated from the HTML content, the pages of the table of contents and of the external PDF documents inserted before and after it, the total number of pages of the generated document and the zoom at which the HTML content was drawn.
+
+Source topic: https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/html/retrieve-html-to-pdf-conversion-information.htm
+
+| File | Section | Lines |
+| --- | --- | --- |
+| `Sample1.cs` | Conversion Information | 6 |
+| `Sample2.cs` | Code Sample - Retrieve HTML to PDF Conversion Information | 148 |

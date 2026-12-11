@@ -1,0 +1,1 @@
+pdfToImageConverter.Resolution = 150;

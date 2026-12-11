@@ -1,0 +1,426 @@
+@model HiQPdf_Next_AspNetDemo.Models.SignExistingPdfViewModel
+@{
+    ViewBag.Title = "Digitally Sign Existing PDF";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    SelectTreeViewNode("treeView_SignExistingPdf");
+</script>
+
+<form asp-action="EditPdf" asp-controller="SignExistingPdf" method="post" enctype="multipart/form-data">
+    <table cellpadding="0" cellspacing="0">
+        <tr>
+            <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                Digitally Sign Existing PDF
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Add a digital signature to an existing PDF document. A document that already carries digital signatures receives the new signature as an incremental update that keeps the existing signatures valid. PdfEditor keeps the standard (PDF/A, PDF/UA etc.) of the source PDF
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td style="padding-bottom: 5px; font-weight: bold">
+                                Enter PDF File URL
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input asp-for="PdfFileUrl" type="text" id="pdfFileUrlTextBox" style="width:500px;">
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <table>
+                    <tr>
+                        <td style="padding-bottom: 5px; font-weight: bold">
+                            Upload PDF File
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span style="display:inline-block; border:1px solid #C0C0C0; padding:1px 1px; vertical-align:middle;">
+                                <input asp-for="PdfFile" type="file" id="PdfFileInput"
+                                       accept=".pdf"
+                                       style="width:250px; vertical-align:middle;">
+                            </span>
+                            <button type="button"
+                                    onclick="document.getElementById('PdfFileInput').value='';"
+                                    style="margin-left:5px; vertical-align:middle;">
+                                Clear File
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: bold" colspan="2">
+                                Open Password
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height: 10px" colspan="2"></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                User Password:
+                                            </td>
+                                            <td style="width: 5px"></td>
+                                            <td>
+                                                <input asp-for="UserPassword" id="userPasswordTextBox" type="text" style="width:100px;">
+                                            </td>
+                                            <td style="width: 20px"></td>
+                                            <td>
+                                                Owner Password:
+                                            </td>
+                                            <td style="width: 5px"></td>
+                                            <td>
+                                                <input asp-for="OwnerPassword" id="ownerPasswordTextBox" type="text" style="width:100px;">
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: bold" colspan="2">
+                                Digital Signature Information
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height: 10px" colspan="2"></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                Reason:
+                                            </td>
+                                            <td style="width: 5px"></td>
+                                            <td>
+                                                <input asp-for="SignatureReason" id="signatureReasonTextBox" type="text" style="width:200px;">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="height: 10px" colspan="3"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Location:
+                                            </td>
+                                            <td style="width: 5px"></td>
+                                            <td>
+                                                <input asp-for="SignatureLocation" id="signatureLocationTextBox" type="text" style="width:200px;">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="height: 10px" colspan="3"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Contact:
+                                            </td>
+                                            <td style="width: 5px"></td>
+                                            <td>
+                                                <input asp-for="SignatureContact" id="signatureContactTextBox" type="text" style="width:200px;">
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: bold" colspan="2">
+                                PAdES Profile and Timestamp
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height: 10px" colspan="2"></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                Profile:
+                                            </td>
+                                            <td style="width: 5px"></td>
+                                            <td>
+                                                <select asp-for="Profile" id="profileDropDownList">
+                                                    <option value="Auto">Auto (B-T with a timestamp server, B-B otherwise)</option>
+                                                    <option value="PadesBaselineB">PAdES B-B (basic signature)</option>
+                                                    <option value="PadesBaselineT">PAdES B-T (signature timestamp)</option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="height: 10px" colspan="3"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Certification:
+                                            </td>
+                                            <td style="width: 5px"></td>
+                                            <td>
+                                                <select asp-for="CertificationLevel" id="certificationLevelDropDownList">
+                                                    <option value="NotCertified">Approval signature (not certified)</option>
+                                                    <option value="NoChanges">Certify: no changes allowed</option>
+                                                    <option value="FormFillingAndSigning">Certify: form filling and signing allowed</option>
+                                                    <option value="FormFillingSigningAndAnnotations">Certify: form filling, signing and annotations allowed</option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="height: 10px" colspan="3"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Timestamp server:
+                                            </td>
+                                            <td style="width: 5px"></td>
+                                            <td>
+                                                <input asp-for="TimestampServerUrl" id="timestampServerUrlTextBox" type="text" placeholder="http://timestamp.digicert.com" style="width:300px;">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="height: 10px" colspan="3"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Signature field:
+                                            </td>
+                                            <td style="width: 5px"></td>
+                                            <td>
+                                                <input asp-for="SignatureFieldName" id="signatureFieldNameTextBox" type="text" placeholder="empty signature field of the document, or blank for a new field" style="width:300px;">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="height: 6px" colspan="3"></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="3" style="color: #555">
+                                                The sample agreement is already signed by the client and the signature goes into its empty ManagerSignature
+                                                field, so the result carries two signatures and the first one stays valid. When the document has no field with
+                                                the given name, or the name is left blank, a new signature field is added at the bottom of the first page. The sample
+                                                form <a href="DemoFiles/Pdf/Form_With_Signature_Fields.pdf">Form_With_Signature_Fields.pdf</a> has both signature fields empty.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: bold" colspan="2">
+                                Digital Signature Appearance Settings
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height: 10px" colspan="2"></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <input asp-for="EnableAppearance" id="enableAppearanceCheckBox" type="checkbox"><label for="enableAppearanceCheckBox">Enable Appearance</label>
+                                            </td>
+                                            <td style="width: 15px"></td>
+                                            <td>
+                                                Signature Text:
+                                            </td>
+                                            <td style="width: 5px"></td>
+                                            <td>
+                                                <input asp-for="SignatureText" id="textBoxSignatureText" type="text" style="width:200px;">
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: bold" colspan="2">
+                                Signature Options
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height: 10px" colspan="2"></td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                Digest Algorithm:
+                                            </td>
+                                            <td style="width: 10px"></td>
+                                            <td>
+                                                <select asp-for="DigestAlgorithm" id="digestAlgorithmDropDownList"><option value="Sha256">SHA-256</option><option value="Sha384">SHA-384</option><option value="Sha512">SHA-512</option></select>
+                                            </td>
+                                            <td style="width: 10px"></td>
+                                            <td>
+                                                <input asp-for="AddSignatureImage" id="addSignatureImageCheckBox" type="checkbox"><label for="addSignatureImageCheckBox">Add a Signature Image</label>
+                                            </td>
+                                            <td style="width: 10px"></td>
+                                            <td>
+                                                <input asp-for="KeepImageAspect" id="keepImageAspectCheckBox" type="checkbox"><label for="keepImageAspectCheckBox">Keep the Image Aspect Ratio</label>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td style="height: 8px" colspan="9"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                Timestamp Server Username:
+                                            </td>
+                                            <td style="width: 10px"></td>
+                                            <td>
+                                                <input asp-for="TimestampServerUsername" type="text" id="timestampServerUsernameTextBox" style="width:100px;">
+                                            </td>
+                                            <td style="width: 10px"></td>
+                                            <td>
+                                                Password:
+                                            </td>
+                                            <td style="width: 10px"></td>
+                                            <td>
+                                                <input asp-for="TimestampServerPassword" type="password" id="timestampServerPasswordTextBox" style="width:100px;">
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td style="height: 8px" colspan="9"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <input asp-for="TrustPfxCertificate" id="trustPfxCertificateCheckBox" type="checkbox"><label for="trustPfxCertificateCheckBox">Add the Sample Certificate to the Trusted CA Certificates</label>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 12px"></td>
+        </tr>
+        <tr>
+            <td>
+                <button type="submit" name="buttonCreatePdf" id="buttonCreatePdf">Sign PDF</button>
+            </td>
+        </tr>
+    </table>
+</form>

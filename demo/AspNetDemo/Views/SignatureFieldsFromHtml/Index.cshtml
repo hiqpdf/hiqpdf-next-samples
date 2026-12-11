@@ -1,0 +1,116 @@
+@model HiQPdf_Next_AspNetDemo.Models.SignatureFieldsFromHtmlViewModel
+@{
+    ViewBag.Title = "Add Signature Fields from HTML Elements";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    SelectTreeViewNode("treeView_SignatureFieldsFromHtml");
+</script>
+
+<form asp-action="ConvertToPdf" asp-controller="SignatureFieldsFromHtml" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tbody>
+            <tr>
+                <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                    Add Signature Fields from HTML Elements
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    The HTML page marks the place of each signature with an element. The converter returns the page and the
+                    rectangle where each element was rendered and PdfEditor adds an empty signature field there, named
+                    after the id of the element. The sample agreement has a field for the client on the first page and a
+                    field for the account manager on the second page.
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    HTML Code to Convert
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <textarea asp-for="HtmlCode" rows="2" cols="20" id="textBoxHtmlCode" style="height:340px;width:590px;"></textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 8px"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    Base URL
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="BaseUrl" type="text" id="textBoxBaseUrl" style="width:590px;" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold">
+                    Signature Fields
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    CSS selector of the field placeholders:
+                                </td>
+                                <td style="width: 10px"></td>
+                                <td>
+                                    <input asp-for="SignatureFieldsSelector" id="textBoxSignatureFieldsSelector" type="text" style="width:250px;" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 8px" colspan="3"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="3">
+                                    <input asp-for="SignFirstField" id="checkBoxSignFirstField" type="checkbox" /><label for="checkBoxSignFirstField">Sign the first field with the sample certificate</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 6px" colspan="3"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" style="color: #555">
+                                    To sign an empty field, use the generated document in the Digitally Sign Existing PDF demo: its
+                                    ManagerSignature field is still free.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 30px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="submit" id="buttonConvertToPdf">Convert HTML to PDF</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>

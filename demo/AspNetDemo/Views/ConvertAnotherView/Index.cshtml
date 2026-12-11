@@ -1,0 +1,94 @@
+@model HiQPdf_Next_AspNetDemo.Models.ConvertAnotherViewViewModel
+@{
+    ViewBag.Title = "Convert Web Pages Preserving State";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    SelectTreeViewNode("treeView_ConvertAnotherView");
+</script>
+
+<table cellpadding="0" cellspacing="0">
+    <tbody>
+        <tr>
+            <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                Convert a HTML Page to PDF in Same Session
+            </td>
+        </tr>
+        <tr>
+            <td>
+                When you convert a web page to PDF with the HiQPdf Library you have access to the
+                values filled in the HTML form.
+                In this demo you can see how to convert another page in this application to PDF
+                transferring the values entered in the current page HTML form.
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td style="font-weight: bold">
+                Convert Another Page to PDF Transferring the Values from this HTML Form
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 8px"></td>
+        </tr>
+        <tr>
+            <td>
+                <form asp-action="ConvertToPdf" asp-controller="ConvertAnotherView" method="post">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td style="width: 10px"></td>
+                                <td>
+                                    <table>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="2" style="font-weight: normal">
+                                                    Enter the values to appear in PDF:
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2" style="height: 5px"></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <table>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>
+                                                                    Data Value:
+                                                                </td>
+                                                                <td style="width: 5px"></td>
+                                                                <td>
+                                                                    <input asp-for="DataValue" id="textBoxDataValue" type="text" style="width:322px;" />
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2" style="height: 10px"></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2">
+                                                    <div id="convertAnotherPageDiv">
+                                                        
+                                                            <button type="submit" name="buttonConvertAnotherPage" id="buttonConvertAnotherPage">Convert Another Page in This Application to PDF</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </form>
+            </td>
+        </tr>
+    </tbody>
+</table>

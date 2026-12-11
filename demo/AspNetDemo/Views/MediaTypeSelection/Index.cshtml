@@ -1,0 +1,87 @@
+@model HiQPdf_Next_AspNetDemo.Models.MediaTypeSelectionViewModel
+@{
+    ViewBag.Title = "Select a Target Media Type and Render HTML to PDF with Screen or Print Layout";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    SelectTreeViewNode("treeView_MediaTypeSelection");
+</script>
+
+<form asp-action="ConvertToPdf" asp-controller="MediaTypeSelection" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tbody>
+            <tr>
+                <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                    Select Media Type When Converting HTML to PDF
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    In this demo you learn how to change the CSS properties of a HTML document based
+                    on media type selection. By default the HTML to PDF converter will render the HTML
+                    document for 'screen', but this can be changed when another media type is assigned
+                    to HtmlToPdf.MediaType property.
+                    <br>
+                    <br>
+                    For example, when this property is set to 'print' the CSS properties defined by
+                    the '@@media print' rule will be used when the HTML is rendered instead of the CSS
+                    properties defined by the '@@media screen' rule.
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    HTML Code
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <textarea asp-for="HtmlCode" id="textBoxHtmlCode" rows="2" cols="20" style="height:335px;width:590px;"></textarea>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <b>Select Media Type:</b>
+                                </td>
+                                <td style="width: 8px"></td>
+                                <td>
+                                    <select asp-for="MediaType" id="dropDownListMediaType">
+                                        <option value="screen">screen</option>
+                                        <option value="print">print</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="submit" id="buttonCreatePdf">Create PDF</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>
+

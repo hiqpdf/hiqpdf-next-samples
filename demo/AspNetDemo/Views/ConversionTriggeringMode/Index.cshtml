@@ -1,0 +1,186 @@
+@model HiQPdf_Next_AspNetDemo.Models.ConversionTriggeringModeViewModel
+@{
+    ViewBag.Title = "HTML to PDF - Conversion Triggering Mode";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function toggleWaitTimePanel(triggerMode) {
+        var panelEnabled = triggerMode == "Auto";
+        var waitTimePanel = document.getElementById("panelWaitTime");
+
+        if (panelEnabled)
+            waitTimePanel.style.display = "block";
+        else
+            waitTimePanel.style.display = "none";
+    }
+
+    SelectTreeViewNode("treeView_ConversionTriggeringMode");
+</script>
+
+<form asp-action="ConvertToPdf" asp-controller="ConversionTriggeringMode" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tbody>
+            <tr>
+                <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                    Set Conversion Triggering Mode
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    In this demo you learn about the conversion triggering modes. There are two conversion
+                    triggering modes: Auto and Manual.
+                    <br />
+                    <br />
+                    In the sample script we provide, a ticks counter is incremented each 30 ms after
+                    the document was loaded.
+                    <br />
+                    <br />
+                    When the triggering mode is set to manual and the the ticks count reached exactly 100
+                    the hiqPdfConverter_startConversion() is called.
+                    <br />
+                    <br />
+                    When the triggering mode is Auto the conversion will start immediately after the wait
+                    time expired.
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    HTML Code
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <textarea asp-for="HtmlCode" rows="2" cols="20" id="textBoxHtmlCode" style="height:500px;width:590px;"></textarea>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td style="height: 30px; font-weight: bold">
+                                    Conversion Triggering Mode:
+                                </td>
+                                <td style="width: 5px; height: 30px;"></td>
+                                <td style="height: 30px;">
+                                    <select asp-for="TriggeringMode" onchange="javascript: toggleWaitTimePanel(this.value)" id="dropDownListTriggeringMode">
+                                        <option value="Auto">Auto</option>
+                                        <option value="Manual">Manual</option>
+                                    </select>
+                                </td>
+                                <td style="width: 20px; height: 30px;"></td>
+                                <td style="height: 30px">
+                                    <div id="panelWaitTime" style="display:none">
+                                        <table>
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        Wait Time:
+                                                    </td>
+                                                    <td style="width: 5px"></td>
+                                                    <td>
+                                                        <input asp-for="WaitTime" type="text" id="textBoxWaitTime" style="width:30px;">
+                                                    </td>
+                                                    <td style="width: 5px"></td>
+                                                    <td>
+                                                        sec
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+        <tr>
+            <td>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: bold" colspan="2">
+                                Script Executed after Load
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height: 10px" colspan="2"></td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <input asp-for="ExecuteScriptAfterLoad" id="executeScriptAfterLoadCheckBox" type="checkbox"><label for="executeScriptAfterLoadCheckBox">Execute the Script below after the Page Is Loaded</label>
+                                            </td>
+                                            <td style="width: 10px"></td>
+                                            <td>
+                                                <input asp-for="WaitAfterLoadScript" id="waitAfterLoadScriptCheckBox" type="checkbox"><label for="waitAfterLoadScriptCheckBox">Wait for the Script to Finish</label>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td style="height: 8px" colspan="9"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px"></td>
+                            <td>
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <textarea asp-for="AfterLoadScript" id="afterLoadScriptTextBox" style="width:480px; height:70px"></textarea>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 12px"></td>
+        </tr>
+            <tr>
+                <td>
+                    <button type="submit" id="buttonCreatePdf">Create PDF</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>

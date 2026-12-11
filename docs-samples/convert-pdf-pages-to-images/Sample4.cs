@@ -1,0 +1,1 @@
+pdfToImageConverter.TransparencyEnabled = true;

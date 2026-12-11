@@ -1,0 +1,16 @@
+# build and publish output of the platform projects
+bin/
+obj/
+publish/
+
+# results written by the quickstarts
+output/
+
+# editors and operating systems
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db

@@ -1,0 +1,10 @@
+# Create PDF/UA and PDF/A Documents
+
+A PDF created from scratch with PdfDocument can target an accessibility (PDF/UA) or archival (PDF/A) standard simply by setting the PdfStandard property on the PdfDocumentCreateSettings passed to the constructor. The library produces a document that conforms to the selected standard.
+
+Source topic: https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/html/create-pdf-documents-with-standards.htm
+
+| File | Section | Lines |
+| --- | --- | --- |
+| `Sample1.cs` | Configure Standard, Language and Page Setup | 11 |
+| `Sample2.cs` | Code Sample - Create PDF/UA and PDF/A Compliant Documents from Scratch | 283 |

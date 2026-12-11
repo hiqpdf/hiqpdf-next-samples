@@ -1,0 +1,418 @@
+@model HiQPdf_Next_AspNetDemo.Models.MergeMultipleHtmlToPdfViewModel
+@{
+    ViewBag.Title = "Convert Multiple HTML to a Single PDF Demo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    // Enables the browser width for the layout that uses it; the values the layout computes are left to the converter
+    function applyPageLayout() {
+        var browserWidth = document.getElementById("textBoxBrowserWidth");
+        var info = document.getElementById("spanPageLayoutInfo");
+        var layout = document.getElementById("dropDownListPageLayout").value;
+        var fitBrowserWindow = layout == "FitBrowserWindowToPage";
+
+        if (fitBrowserWindow) {
+            setField(browserWidth, null, 1024);
+            info.innerHTML = "The browser window is scaled to the page width; the zoom is set at conversion";
+        }
+        else {
+            setField(browserWidth, "auto");
+            info.innerHTML = "The HTML is laid out at the page width, 1:1; the browser width is set at conversion";
+        }
+    }
+
+    // The table of contents of each document can be on separate pages only when the document starts on a new page
+    function applyTocOptions() {
+        var toc = document.getElementById("dropDownListTableOfContents").value;
+        var placement = document.getElementById("dropDownListTocPlacement");
+        var newPage = document.getElementById("newPageRadioButton").checked;
+        placement.disabled = toc != "EachDocument";
+        var separate = placement.options[1];
+        separate.disabled = !newPage;
+        if (!newPage && placement.value == "SeparatePages")
+            placement.value = "Inline";
+    }
+
+    // A field the layout decides is disabled and shows the value or "auto"; an editable one gets its own value back
+    function setField(field, shown, defaultValue) {
+        if (shown !== null) {
+            if (!field.disabled) field.dataset.userValue = field.value;
+            field.disabled = true;
+            field.value = shown == "auto" ? "" : shown;
+            field.placeholder = shown == "auto" ? "auto" : "";
+        }
+        else if (field.disabled) {
+            field.disabled = false;
+            field.placeholder = "";
+            field.value = field.dataset.userValue || defaultValue;
+        }
+    }
+
+    SelectTreeViewNode("treeView_MergeMultipleHtmlToPdf");
+    window.addEventListener("load", function () { applyPageLayout(); applyTocOptions(); });
+</script>
+
+<form asp-action="MergePdf" asp-controller="MergeMultipleHtmlToPdf" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tbody>
+            <tr>
+                <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                    Convert Multiple HTML Pages into a Single PDF
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Render several HTML documents one after the other in the same PDF document: the second document can continue on the page where
+                    the first one ends or start on a new page; the bookmarks and the table of contents cover the whole document.
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    First HTML Page URL
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="Url1" id="textBoxUrl1" type="text" style="width:590px;" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 8px"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    Second HTML Page URL
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="Url2" id="textBoxUrl2" type="text" style="width:590px;" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 8px"></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span style="font-weight:normal;"><input asp-for="SecondDocumentStart" type="radio" id="newPageRadioButton" value="NewPage" onclick="applyTocOptions()" /><label for="newPageRadioButton">Start on a new page</label></span>
+                                    <span style="font-weight:normal; margin-left: 15px"><input asp-for="SecondDocumentStart" type="radio" id="continueRadioButton" value="Continue" onclick="applyTocOptions()" /><label for="continueRadioButton">Continue on the page where the first document ends</label></span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold">
+                    PDF Document Settings
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>Layout:</td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <select asp-for="PageLayout" id="dropDownListPageLayout" onchange="applyPageLayout()">
+                                        <option value="FitBrowserWindowToPage">FitBrowserWindowToPage</option>
+                                        <option value="LayoutAtPageWidth">LayoutAtPageWidth</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td>
+                                    <span id="spanPageLayoutInfo" style="font-size: 11px; color: #555"></span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    Size:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td style="width: 110px">
+                                    <select asp-for="PageSize" id="dropDownListPageSizes">
+                                        <option value="A0">A0</option>
+                                        <option value="A1">A1</option>
+                                        <option value="A2">A2</option>
+                                        <option value="A3">A3</option>
+                                        <option value="A4">A4</option>
+                                        <option value="A5">A5</option>
+                                        <option value="A6">A6</option>
+                                        <option value="A7">A7</option>
+                                        <option value="A8">A8</option>
+                                        <option value="A9">A9</option>
+                                        <option value="A10">A10</option>
+                                        <option value="B0">B0</option>
+                                        <option value="B1">B1</option>
+                                        <option value="B2">B2</option>
+                                        <option value="B3">B3</option>
+                                        <option value="B4">B4</option>
+                                        <option value="B5">B5</option>
+                                        <option value="ArchA">ArchA</option>
+                                        <option value="ArchB">ArchB</option>
+                                        <option value="ArchC">ArchC</option>
+                                        <option value="ArchD">ArchD</option>
+                                        <option value="ArchE">ArchE</option>
+                                        <option value="Flsa">Flsa</option>
+                                        <option value="HalfLetter">HalfLetter</option>
+                                        <option value="Ledger">Ledger</option>
+                                        <option value="Legal">Legal</option>
+                                        <option value="Letter">Letter</option>
+                                        <option value="Letter11x17">Letter11x17</option>
+                                        <option value="Note">Note</option>
+                                    </select>
+                                </td>
+                                <td style="width: 20px"></td>
+                                <td>
+                                    Orientation:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <select asp-for="PageOrientation" id="dropDownListPageOrientations">
+                                        <option value="Portrait">Portrait</option>
+                                        <option value="Landscape">Landscape</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td style="width: 10px">Margins:</td>
+                                <td style="width: 10px"></td>
+                                <td>Left:</td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="LeftMargin" id="textBoxLeftMargin" type="text" style="width:30px;" />
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>pt</td>
+                                <td style="width: 22px"></td>
+                                <td>Right:</td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="RightMargin" id="textBoxRightMargin" type="text" style="width:30px;" />
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>pt</td>
+                                <td style="width: 25px"></td>
+                                <td>Top:</td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="TopMargin" id="textBoxTopMargin" type="text" style="width:30px;" />
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>pt</td>
+                                <td style="width: 15px"></td>
+                                <td>Bottom:</td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="BottomMargin" id="textBoxBottomMargin" type="text" style="width:30px;" />
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>pt</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    Table of Contents:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <select asp-for="TableOfContents" id="dropDownListTableOfContents" onchange="applyTocOptions()">
+                                        <option value="None">None</option>
+                                        <option value="Document">One for the whole document</option>
+                                        <option value="EachDocument">One for each HTML document</option>
+                                    </select>
+                                </td>
+                                <td style="width: 10px"></td>
+                                <td>
+                                    <select asp-for="TocPlacement" id="dropDownListTocPlacement">
+                                        <option value="Inline">Inline, at the start of the document</option>
+                                        <option value="SeparatePages">On separate pages before the document</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 8px" colspan="5"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="5">
+                                    <input asp-for="AutoBookmarks" id="autoBookmarksCheckBox" type="checkbox" /><label for="autoBookmarksCheckBox">Auto Create Outline</label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold">
+                    Browser Settings
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    Width:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="BrowserWidth" id="textBoxBrowserWidth" type="text" style="width:35px;" />
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    px
+                                </td>
+                                <td style="width: 25px"></td>
+                                <td>
+                                    Height:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="BrowserHeight" id="textBoxBrowserHeight" type="text" style="width:50px;" />
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    px
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    Wait Before Convert:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="WaitTime" id="textBoxWaitTime" type="text" style="width:30px;" />
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    sec
+                                </td>
+                                <td style="width: 20px"></td>
+                                <td>
+                                    HTML Load Timeout:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="LoadHtmlTimeout" id="textBoxLoadHtmlTimeout" type="text" style="width:30px;" />
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    sec
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold">
+                    Security
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    Set Open Password:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="OpenPassword" id="textBoxOpenPassword" type="text" style="width:175px;" />
+                                </td>
+                                <td style="width: 20px"></td>
+                                <td>
+                                    <input asp-for="AllowPrinting" id="checkBoxAllowPrinting" type="checkbox" /><label for="checkBoxAllowPrinting">Allow Printing</label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="submit" id="buttonConvertToPdf">Convert to PDF</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>
+

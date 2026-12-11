@@ -1,0 +1,198 @@
+@model HiQPdf_Next_AspNetDemo.Models.HttpHeadersViewModel
+@{
+    ViewBag.Title = "Set HTTP Headers Demo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    SelectTreeViewNode("treeView_SetHttpHeaders");
+</script>
+
+<form asp-action="ConvertToPdf" asp-controller="HttpHeaders" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tbody>
+            <tr>
+                <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                    Add HTTP Headers to HTML Page Request
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    In this demo, you will learn how to set HTTP headers in the HTTP request for the HTML page you want to convert.
+                    <br /><br />
+                    A valid HTTP header name and a printable ASCII value must be provided.
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    URL
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="Url" id="textBoxUrl" type="text" style="width:590px;" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: bold" colspan="2">
+                                    HTTP Headers
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height: 10px" colspan="2"></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 20px"></td>
+                                <td>
+                                    <table>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    Name:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Header1Name" id="header1NameTextBox" type="text" style="width:145px;" />
+                                                </td>
+                                                <td style="width: 50px"></td>
+                                                <td>
+                                                    Value:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Header1Value" id="header1ValueTextBox" type="text" style="width:165px;" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="height: 10px" colspan="7"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Name:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Header2Name" id="header2NameTextBox" type="text" style="width:145px;" />
+                                                </td>
+                                                <td style="width: 50px"></td>
+                                                <td>
+                                                    Value:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Header2Value" id="header2ValueTextBox" type="text" style="width:165px;" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="height: 10px" colspan="7"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Name:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Header3Name" id="header3NameTextBox" type="text" style="width:145px;" />
+                                                </td>
+                                                <td style="width: 50px"></td>
+                                                <td>
+                                                    Value:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Header3Value" id="header3ValueTextBox" type="text" style="width:165px;" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="height: 10px" colspan="7"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Name:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Header4Name" id="header4NameTextBox" type="text" style="width:145px;" />
+                                                </td>
+                                                <td style="width: 50px"></td>
+                                                <td>
+                                                    Value:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Header4Value" id="header4ValueTextBox" type="text" style="width:165px;" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="height: 10px" colspan="7"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Name:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Header5Name" id="header5NameTextBox" type="text" style="width:145px;" />
+                                                </td>
+                                                <td style="width: 50px"></td>
+                                                <td>
+                                                    Value:
+                                                </td>
+                                                <td style="width: 5px"></td>
+                                                <td>
+                                                    <input asp-for="Header5Value" id="header5ValueTextBox" type="text" style="width:165px;" />
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <input asp-for="RepeatHttpHeaders" id="repeatHttpHeadersCheckBox" type="checkbox" /><label for="repeatHttpHeadersCheckBox">Repeat Http Headers</label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 30px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="submit" id="buttonCreatePdf">Create PDF</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>

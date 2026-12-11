@@ -1,0 +1,172 @@
+@model HiQPdf_Next_AspNetDemo.Models.PdfHeadersAndFootersBrowserModeViewModel
+@{
+    ViewBag.Title = "Headers and Footers in PDF Demo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    SelectTreeViewNode("treeView_PdfHeadersAndFooters_BrowserMode");
+</script>
+
+<form asp-action="ConvertToPdf" asp-controller="PdfHeadersAndFootersBrowserMode" method="post">
+    <table cellpadding="0" cellspacing="0">
+        <tbody>
+            <tr>
+                <td style="font-size: 18px; font-weight: bold; height: 20px; padding-bottom: 8px; padding-top: 5px">
+                    Add HTML Header and Footer Using Browser Mode
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    HiQPdf HTML to PDF Converter allows you to include any valid HTML markup and elements in the header and footer.
+                    You can use the special CSS class names pageNumber and totalPages to insert dynamic page numbering.
+                    This provides a fast and efficient way to add HTML headers and footers with minimal overhead.
+                    For more advanced options and layout control, you can use the custom header and footer implementation.
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td style="padding-bottom: 5px; font-weight: bold">
+                                    URL
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input asp-for="Url" id="textBoxUrl" type="text" style="width:590px;" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <input asp-for="DisplayHeaderFooter" id="checkBoxDisplayHeaderFooter" type="checkbox" /><label for="checkBoxDisplayHeaderFooter">Display Header and Footer</label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: bold">
+                                    Header HTML Template
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <textarea asp-for="HeaderHtml" id="textBoxHeaderHtml" rows="2" cols="20" style="height:200px;width:500px;"></textarea>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 10px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    Header Height:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="HeaderHeight" id="textBoxHeaderHeight" type="text" style="width:35px;" />
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    pt
+                                </td>
+                                <td style="width: 25px"></td>
+                                <td>
+                                    <input asp-for="HeaderEnabled" id="checkBoxHeaderEnabled" type="checkbox" /><label for="checkBoxHeaderEnabled">Header Enabled</label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: bold">
+                                    Footer HTML Template
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <textarea asp-for="FooterHtml" id="textBoxFooterHtml" rows="2" cols="20" style="height:200px;width:500px;"></textarea>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 10px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    Footer Height:
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    <input asp-for="FooterHeight" id="textBoxFooterHeight" type="text" style="width:35px;" />
+                                </td>
+                                <td style="width: 5px"></td>
+                                <td>
+                                    pt
+                                </td>
+                                <td style="width: 25px"></td>
+                                <td>
+                                    <input asp-for="FooterEnabled" id="checkBoxFooterEnabled" type="checkbox" /><label for="checkBoxFooterEnabled">Footer Enabled</label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 8px"></td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="submit" id="buttonCreatePdf">Create PDF with Header and Footer</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>

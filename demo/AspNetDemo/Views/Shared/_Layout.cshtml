@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewBag.Title</title>
+    <base href="@Url.Content("~/")" />
+    <link href="DemoFiles/Images/HiQPdf_64x64.ico" rel="shortcut icon" />
+    <link href="~/styles/webfonts.css" type="text/css" rel="stylesheet" asp-append-version="true">
+    <link href="~/styles/styles.css" type="text/css" rel="stylesheet" asp-append-version="true">
+    <script>
+        // Demo navigation tree. The demo pages call SelectTreeViewNode(pageId); the current page
+        // is also detected from the URL. Only one group stays open at a time.
+        function SetGroupOpen(group, open) {
+            group.classList.toggle('open', open);
+            var btn = group.querySelector('.tree-toggle');
+            if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        function ToggleTreeViewNode(groupId) {
+            var group = document.getElementById(groupId);
+            if (!group) return;
+            var open = !group.classList.contains('open');
+            var groups = document.querySelectorAll('#demoTreeView .tree-group');
+            for (var i = 0; i < groups.length; i++) {
+                if (groups[i] !== group) SetGroupOpen(groups[i], false);
+            }
+            SetGroupOpen(group, open);
+        }
+
+        function SelectTreeViewNode(pageId) {
+            var link = document.getElementById(pageId);
+            if (!link) return;
+            link.classList.add('current');
+            var group = link.closest('.tree-group');
+            if (group && !group.classList.contains('open')) ToggleTreeViewNode(group.id);
+        }
+
+        // The scroll position of the tree panel is kept across page loads, so the tree stays where
+        // the user left it when a page is opened
+        function RestoreTreeViewScroll() {
+            var panel = document.querySelector('.demo-nav .nav-scroll');
+            if (!panel) return;
+            var saved = null;
+            try { saved = sessionStorage.getItem('demoTreeViewScroll'); } catch (e) { }
+            if (saved !== null) panel.scrollTop = parseInt(saved, 10) || 0;
+            var current = panel.querySelector('a.current');
+            if (current) {
+                var panelRect = panel.getBoundingClientRect();
+                var linkRect = current.getBoundingClientRect();
+                if (saved === null || linkRect.top < panelRect.top || linkRect.bottom > panelRect.bottom)
+                    current.scrollIntoView({ block: 'nearest' });
+            }
+            panel.addEventListener('scroll', function () {
+                try { sessionStorage.setItem('demoTreeViewScroll', panel.scrollTop); } catch (e) { }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var page = location.pathname.split('/').pop().toLowerCase();
+            var links = document.querySelectorAll('#demoTreeView a[href]');
+            for (var i = 0; i < links.length; i++) {
+                if (links[i].id && links[i].getAttribute('href').toLowerCase() === page) { SelectTreeViewNode(links[i].id); break; }
+            }
+            RestoreTreeViewScroll();
+        });
+    </script>
+</head>
+<body>
+    <header class="demo-top">
+        <a class="brand" href="https://www.hiqpdf.com" title="HiQPdf Software">
+            <img src="img/hiqpdf-q.svg" alt="" />
+            <span>HiQPdf <span class="brand-sub">Software</span></span>
+        </a>
+        <nav class="top-links">
+            <a href="https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/">Documentation</a>
+            <a href="https://www.hiqpdf.com/purchase">Pricing</a>
+            <a class="back" href="https://www.hiqpdf.com">hiqpdf.com</a>
+        </nav>
+    </header>
+
+    <div class="demo-shell">
+        <aside class="demo-nav">
+            <div class="nav-scroll">
+<nav id="demoTreeView" class="tree" aria-label="Demo pages">
+  <div class="tree-group" id="treeView_Library">
+    <button type="button" class="tree-toggle" aria-expanded="false" aria-controls="treeView_Library_Nodes" onclick="ToggleTreeViewNode('treeView_Library')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="Settings" title="Library configuration">Library Configuration</a>
+    <ul class="tree-items" id="treeView_Library_Nodes">
+      <li><a id="treeView_Settings" href="Settings" title="Serial number, rendering mode, parallel conversions, persistent renderer process settings">Global Settings</a></li>
+      <li><a id="treeView_Renderer" href="Settings/Renderer" title="Status and control of the persistent renderer process">Persistent Renderer Process</a></li>
+    </ul>
+  </div>
+  <div class="tree-group open" id="treeView_HTML_To_PDF">
+    <button type="button" class="tree-toggle" aria-expanded="true" aria-controls="treeView_HTML_To_PDF_Nodes" onclick="ToggleTreeViewNode('treeView_HTML_To_PDF')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="ConvertHtmlToPdf" title="HiQPdf HTML to PDF Converter">HTML to PDF</a>
+    <ul class="tree-items" id="treeView_HTML_To_PDF_Nodes">
+      <li><a id="treeView_ConvertHtmlToPdf" href="ConvertHtmlToPdf" title="Convert HTML to PDF Demo">HTML to PDF Converter Demo</a></li>
+      <li><a id="treeView_MergeMultipleHtmlToPdf" href="MergeMultipleHtmlToPdf" title="Convert Multiple HTML to a Single PDF Demo">Convert Multiple HTML to a Single PDF</a></li>
+      <li><a id="treeView_ConvertMultipleHtmlToPdfInParallel" href="ConvertMultipleHtmlToPdfInParallel" title="Convert Multiple HTML Pages to PDF in Parallel">Convert Multiple HTML Pages to PDF in Parallel</a></li>
+      <li><a id="treeView_PdfHeadersAndFooters" href="PdfHeadersAndFooters" title="PDF Headers and Footers">Add HTML in PDF Header and Footer</a></li>
+      <li><a id="treeView_PdfHeadersAndFooters_MergeHtml" href="PdfHeadersAndFootersMergeHtml" title="Add Header and Footer to PDF from Multiple HTML">Add Header and Footer to PDF from Multiple HTML</a></li>
+      <li><a id="treeView_PdfHeadersAndFooters_BrowserMode" href="PdfHeadersAndFootersBrowserMode" title="PDF Headers and Footers Using Browser Mode Demo">Add Header and Footer using Browser</a></li>
+      <li><a id="treeView_SelectHtmlElementsToConvertToPdf" href="SelectHtmlElementsToConvertToPdf" title="Select HTML Elements to Convert to PDF Demo">Select HTML Elements to Convert to PDF</a></li>
+      <li><a id="treeView_SelectHtmlElementsToExcludeFromPdf" href="SelectHtmlElementsToExcludeFromPdf" title="Select HTML Elements to Exclude from PDF Demo">Select HTML Elements to Exclude from PDF</a></li>
+      <li><a id="treeView_RetrieveHtmlElementPositionsInPdf" href="RetrieveHtmlElementPositionsInPdf" title="Retrieve HTML Element Positions in PDF">Retrieve HTML Element Positions in PDF</a></li>
+      <li><a id="treeView_SignatureFieldsFromHtml" href="SignatureFieldsFromHtml" title="Add Signature Fields from HTML Elements">Add Signature Fields from HTML Elements</a></li>
+      <li><a id="treeView_StampWithHtmlGeneratedPdf" href="StampWithHtmlGeneratedPdf" title="Add HTML Stamp to Generated PDF">Add HTML Stamp to Generated PDF</a></li>
+      <li><a id="treeView_AddAttachmentsToGeneratedPdf" href="AddAttachmentsToGeneratedPdf" title="Add Attachments to Generated PDF">Add Attachments to Generated PDF</a></li>
+      <li><a id="treeView_CreateElectronicInvoicePdf" href="CreateElectronicInvoicePdf" title="Create Standard Electronic Invoices">Create Standard Electronic Invoices</a></li>
+      <li><a id="treeView_AutoRepeatHtmlHeaderAndFooter" href="AutoRepeatHtmlHeaderAndFooter" title="Repeat HTML Table Header and Footer Demo">Repeat HTML Table Header and Footer</a></li>
+      <li><a id="treeView_PdfPageBreaksControl" href="PdfPageBreaksControl" title="PDF Page Breaks Control with CSS Demo">Control PDF Page Breaks with CSS</a></li>
+      <li><a id="treeView_AutoOutlinesAndLinks" href="AutoOutlinesAndLinks" title="Auto Generated Outlines and Links Demo">Auto Create Outlines and Links</a></li>
+      <li><a id="treeView_AutoCreateTableOfContents" href="AutoCreateTableOfContents" title="Auto Create Table of Contents Demo">Auto Create Table of Contents</a></li>
+      <li><a id="treeView_AddBookmarksAndOpenAction" href="AddBookmarksAndOpenAction" title="Add Bookmarks and Open Action to Generated PDF">Add Bookmarks and Open Action to Generated PDF</a></li>
+      <li><a id="treeView_CreatePdfFormsFromHtmlForms" href="CreatePdfFormsFromHtmlForms" title="Auto Create PDF Forms from HTML Forms">Auto Create PDF Forms from HTML Forms</a></li>
+      <li><a id="treeView_CreatePdfUaAndPdfA" href="CreatePdfUaAndPdfA" title="Create PDF/UA and PDF/A Compliant Documents Demo">Create PDF/UA and PDF/A Documents</a></li>
+      <li><a id="treeView_ConversionTriggeringMode" href="ConversionTriggeringMode" title="Conversion Triggering Mode Demo">Set Conversion Triggering Mode</a></li>
+      <li><a id="treeView_MediaTypeSelection" href="MediaTypeSelection" title="Select Media Type for Rendering Demo">Select Media Type for Rendering</a></li>
+      <li><a id="treeView_WebFonts" href="WebFonts" title="Convert HTML Documents with Web Fonts Demo">Web Fonts Advanced Support</a></li>
+      <li><a id="treeView_RetrieveConversionInfo" href="RetrieveConversionInfo" title="Retrieve HTML to PDF Conversion Information">Retrieve HTML to PDF Conversion Information</a></li>
+      <li><a id="treeView_ConvertCurrentView" href="ConvertCurrentView" title="Preserve HTML Form Values for HTML to PDF Conversion">Convert Current View with Form Data</a></li>
+      <li><a id="treeView_ConvertAnotherView" href="ConvertAnotherView" title="Transfer HTML Form Values to Another View for HTML to PDF Conversion">Convert Another View with Form Data</a></li>
+      <li><a id="treeView_PdfViewerSettings" href="PdfViewerSettings" title="PDF Viewer Settings Demo">PDF Viewer Settings</a></li>
+      <li><a id="treeView_PdfSecuritySettings" href="PdfSecuritySettings" title="Set PDF Security Demo">PDF Security Settings</a></li>
+      <li><a id="treeView_DigitalSignatures" href="DigitalSignatures" title="Add Digital Signatures in PDF Demo">PDF Digital Signatures</a></li>
+      <li><a id="treeView_SetHttpHeaders" href="HttpHeaders" title="Set HTTP Headers Demo">Set HTTP Headers Demo</a></li>
+      <li><a id="treeView_SetHttpCookies" href="Cookies" title="Set HTTP Cookies Demo">Set HTTP Cookies Demo</a></li>
+      <li><a id="treeView_GetAndPost" href="GetAndPost" title="GET and POST Requests Demo">GET and POST Requests Demo</a></li>
+      <li><a id="treeView_ConvertHtmlThroughProxy" href="ConvertHtmlThroughProxy" title="Convert HTML through a Proxy Server">Convert HTML through a Proxy Server</a></li>
+      <li><a id="treeView_Benchmark" href="Benchmark" title="HTML to PDF Benchmark">HTML to PDF Benchmark</a></li>
+    </ul>
+  </div>
+  <div class="tree-group" id="treeView_HTML_to_Image">
+    <button type="button" class="tree-toggle" aria-expanded="false" aria-controls="treeView_HTML_to_Image_Nodes" onclick="ToggleTreeViewNode('treeView_HTML_to_Image')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="ConvertHtmlToImage" title="HTML to Image">HTML to Image</a>
+    <ul class="tree-items" id="treeView_HTML_to_Image_Nodes">
+      <li><a id="treeView_ConvertHtmlToImage" href="ConvertHtmlToImage" title="Convert HTML to Image Demo">Convert HTML to Image</a></li>
+      <li><a id="treeView_SelectHtmlElementsToConvertToImage" href="SelectHtmlElementsToConvertToImage" title="Select HTML Elements to Convert to Image">Select HTML Elements to Convert to Image</a></li>
+      <li><a id="treeView_SelectHtmlElementsToExcludeFromImage" href="SelectHtmlElementsToExcludeFromImage" title="Select HTML Elements to Exclude from Image">Select HTML Elements to Exclude from Image</a></li>
+    </ul>
+  </div>
+  <div class="tree-group" id="treeView_HTML_to_Markdown">
+    <button type="button" class="tree-toggle" aria-expanded="false" aria-controls="treeView_HTML_to_Markdown_Nodes" onclick="ToggleTreeViewNode('treeView_HTML_to_Markdown')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="HtmlToMarkdown" title="HTML to Markdown">HTML to Markdown</a>
+    <ul class="tree-items" id="treeView_HTML_to_Markdown_Nodes">
+      <li><a id="treeView_HtmlToMarkdown_Demo" href="HtmlToMarkdown" title="Convert HTML to Markdown">Convert HTML to Markdown</a></li>
+    </ul>
+  </div>
+  <div class="tree-group" id="treeView_PDF_Creator">
+    <button type="button" class="tree-toggle" aria-expanded="false" aria-controls="treeView_PDF_Creator_Nodes" onclick="ToggleTreeViewNode('treeView_PDF_Creator')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="CreatePdfDocuments" title="PDF Creator">PDF Creator</a>
+    <ul class="tree-items" id="treeView_PDF_Creator_Nodes">
+      <li><a id="treeView_CreatePdfDocuments" href="CreatePDFDocuments" title="Create PDF Documents">Create PDF Documents</a></li>
+      <li><a id="treeView_CreatePdfDocumentsWithStandards" href="CreatePdfDocumentsWithStandards" title="Create PDF/UA and PDF/A Documents">Create PDF/UA and PDF/A Documents</a></li>
+      <li><a id="treeView_CreatePdfDocumentsWithText" href="CreatePdfDocumentsWithText" title="PdfTextElement feature showcase">Create PDF Documents with Text</a></li>
+      <li><a id="treeView_CreatePdfDocumentsWithImages" href="CreatePdfDocumentsWithImages" title="PdfImageElement feature showcase">Create PDF Documents with Images</a></li>
+      <li><a id="treeView_CreatePdfDocumentsWithShapes" href="CreatePdfDocumentsWithShapes" title="Geometric shape elements showcase">Create PDF Documents with Shapes</a></li>
+      <li><a id="treeView_CreatePdfDocumentsWithPathsAndPolygons" href="CreatePdfDocumentsWithPathsAndPolygons" title="Polyline, Polygon and Path elements showcase">Create PDF Documents with Paths and Polygons</a></li>
+      <li><a id="treeView_CreatePdfDocumentsWithLinkAnnotations" href="CreatePdfDocumentsWithLinkAnnotations" title="PdfLinkAnnotation feature showcase">Create PDF Documents with Link Annotations</a></li>
+      <li><a id="treeView_CreatePdfDocumentsWithTextAnnotations" href="CreatePdfDocumentsWithTextAnnotations" title="PdfTextAnnotation feature showcase">Create PDF Documents with Text Annotations</a></li>
+      <li><a id="treeView_CreatePdfDocumentsWithFileAttachments" href="CreatePdfDocumentsWithFileAttachments" title="PdfFileAttachment feature showcase">Create PDF Documents with File Attachments</a></li>
+      <li><a id="treeView_CreatePdfFormsFromCode" href="CreatePdfFormsFromCode" title="Create PDF Forms from Code">Create PDF Forms from Code</a></li>
+      <li><a id="treeView_CreatePdfDocumentsWithHtml" href="CreatePdfDocumentsWithHtml" title="Create PDF Documents with HTML Content">Create PDF Documents with HTML Content</a></li>
+      <li><a id="treeView_CreatePdfDocumentsWithHtmlAsImage" href="CreatePdfDocumentsWithHtmlAsImage" title="Create PDF Documents with HTML as Image">Create PDF Documents with HTML as Image</a></li>
+      <li><a id="treeView_CreatePdfDocumentsWithPdfPages" href="CreatePdfDocumentsWithPdfPages" title="Create PDF Documents with Pages of Other PDF Documents">Create PDF Documents with PDF Pages</a></li>
+      <li><a id="treeView_CreatePdfDocumentsWithGradients" href="CreatePdfDocumentsWithGradients" title="Create PDF Documents with Gradient Fills">Create PDF Documents with Gradient Fills</a></li>
+    </ul>
+  </div>
+  <div class="tree-group" id="treeView_PDF_Editor">
+    <button type="button" class="tree-toggle" aria-expanded="false" aria-controls="treeView_PDF_Editor_Nodes" onclick="ToggleTreeViewNode('treeView_PDF_Editor')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="StampWithHtmlExistingPdf" title="PDF Editor">PDF Editor</a>
+    <ul class="tree-items" id="treeView_PDF_Editor_Nodes">
+      <li><a id="treeView_StampWithHtmlExistingPdf" href="StampWithHtmlExistingPdf" title="Add HTML Stamp to Existing PDF">Add HTML Stamp to Existing PDF</a></li>
+      <li><a id="treeView_AddTextToExistingPdf" href="AddTextToExistingPdf" title="Add Text to Existing PDF">Add Text to Existing PDF</a></li>
+      <li><a id="treeView_AddImagesToExistingPdf" href="AddImagesToExistingPdf" title="Add Images to Existing PDF">Add Images to Existing PDF</a></li>
+      <li><a id="treeView_AddHtmlToExistingPdf" href="AddHtmlToExistingPdf" title="Add HTML to Existing PDF">Add HTML to Existing PDF</a></li>
+      <li><a id="treeView_AddHtmlAsImageToExistingPdf" href="AddHtmlAsImageToExistingPdf" title="Add HTML as Image to Existing PDF">Add HTML as Image to Existing PDF</a></li>
+      <li><a id="treeView_AddShapesToExistingPdf" href="AddShapesToExistingPdf" title="Add Shapes to Existing PDF">Add Shapes to Existing PDF</a></li>
+      <li><a id="treeView_AddPathsAndPolygonsToExistingPdf" href="AddPathsAndPolygonsToExistingPdf" title="Add Paths and Polygons to Existing PDF">Add Paths and Polygons to Existing PDF</a></li>
+      <li><a id="treeView_AddLinkAnnotationsToExistingPdf" href="AddLinkAnnotationsToExistingPdf" title="Add Link Annotations to Existing PDF">Add Link Annotations to Existing PDF</a></li>
+      <li><a id="treeView_AddTextAnnotationsToExistingPdf" href="AddTextAnnotationsToExistingPdf" title="Add Text Annotations to Existing PDF">Add Text Annotations to Existing PDF</a></li>
+      <li><a id="treeView_AddFileAttachmentsToExistingPdf" href="AddFileAttachmentsToExistingPdf" title="Add File Attachments to Existing PDF">Add File Attachments to Existing PDF</a></li>
+      <li><a id="treeView_FillPdfForms" href="FillPdfForms" title="Fill, Flatten and Edit PDF Forms">Fill, Flatten and Edit PDF Forms</a></li>
+      <li><a id="treeView_AddPdfPagesToExistingPdf" href="AddPdfPagesToExistingPdf" title="Add Pages of Other PDF Documents to Existing PDF">Add PDF Pages to Existing PDF</a></li>
+      <li><a id="treeView_SplitPdfDocuments" href="SplitPdfDocuments" title="Split PDF Documents">Split PDF Documents</a></li>
+      <li><a id="treeView_MergePdfDocuments" href="MergePdfDocuments" title="Merge PDF Documents">Merge PDF Documents</a></li>
+      <li><a id="treeView_SignExistingPdf" href="SignExistingPdf" title="Digitally Sign Existing PDF">Digitally Sign Existing PDF</a></li>
+      <li><a id="treeView_EditPdfPages" href="EditPdfPages" title="Add, Insert, Move, Rotate and Remove PDF Pages">Add, Insert, Move, Rotate and Remove PDF Pages</a></li>
+    </ul>
+  </div>
+  <div class="tree-group" id="treeView_RedactPdf">
+    <button type="button" class="tree-toggle" aria-expanded="false" aria-controls="treeView_RedactPdf_Nodes" onclick="ToggleTreeViewNode('treeView_RedactPdf')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="RedactTextAndPersonalData" title="Redact PDF">Redact PDF</a>
+    <ul class="tree-items" id="treeView_RedactPdf_Nodes">
+      <li><a id="treeView_RedactTextAndPersonalData" href="RedactTextAndPersonalData" title="Redact Text and Personal Data in PDF">Redact Text and Personal Data</a></li>
+      <li><a id="treeView_RedactAreasAndPages" href="RedactAreasAndPages" title="Redact Areas and Pages of PDF">Redact Areas and Pages</a></li>
+      <li><a id="treeView_ApplyRedactionAnnotations" href="ApplyRedactionAnnotations" title="Apply Redaction Annotations in PDF">Apply Redaction Annotations</a></li>
+    </ul>
+  </div>
+  <div class="tree-group" id="treeView_TagPdf">
+    <button type="button" class="tree-toggle" aria-expanded="false" aria-controls="treeView_TagPdf_Nodes" onclick="ToggleTreeViewNode('treeView_TagPdf')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="AutoTagPdf" title="Tag PDF">Tag PDF</a>
+    <ul class="tree-items" id="treeView_TagPdf_Nodes">
+      <li><a id="treeView_AutoTagPdf" href="AutoTagPdf" title="Auto Tag PDF for Accessibility">Auto Tag PDF for Accessibility</a></li>
+    </ul>
+  </div>
+  <div class="tree-group" id="treeView_WordToPdf">
+    <button type="button" class="tree-toggle" aria-expanded="false" aria-controls="treeView_WordToPdf_Nodes" onclick="ToggleTreeViewNode('treeView_WordToPdf')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="WordToPdf" title="Word to PDF">Word to PDF</a>
+    <ul class="tree-items" id="treeView_WordToPdf_Nodes">
+      <li><a id="treeView_WordToPdf_Demo" href="WordToPdf" title="Convert Word to PDF">Convert Word DOCX to PDF</a></li>
+      <li><a id="treeView_WordToPdfWithFonts" href="WordToPdfWithFonts" title="Convert Word to PDF with Document and Custom Fonts">Word to PDF with Document Fonts</a></li>
+      <li><a id="treeView_WordToPdfWithDocumentHeaders" href="WordToPdfWithDocumentHeaders" title="Convert Word to PDF with Document Headers and Footers">Word to PDF with Document Headers</a></li>
+      <li><a id="treeView_WordToPdfWithOutlineAndAttachments" href="WordToPdfWithOutlineAndAttachments" title="Convert Word to PDF with Outline, Open Action and Attachments">Word to PDF with Outline and Attachments</a></li>
+      <li><a id="treeView_CreateElectronicInvoiceFromWord" href="CreateElectronicInvoiceFromWord" title="Create Electronic Invoices from Word">Electronic Invoices from Word</a></li>
+      <li><a id="treeView_AddWordToPdfDocuments" href="AddWordToPdfDocuments" title="Add Word Documents to PDF Documents">Add Word Documents to PDF Documents</a></li>
+      <li><a id="treeView_WordToMarkdown_Demo" href="WordToMarkdown" title="Convert Word to Markdown">Convert Word DOCX to Markdown</a></li>
+    </ul>
+  </div>
+  <div class="tree-group" id="treeView_ExcelToPdf">
+    <button type="button" class="tree-toggle" aria-expanded="false" aria-controls="treeView_ExcelToPdf_Nodes" onclick="ToggleTreeViewNode('treeView_ExcelToPdf')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="ExcelToPdf" title="Excel to PDF">Excel to PDF</a>
+    <ul class="tree-items" id="treeView_ExcelToPdf_Nodes">
+      <li><a id="treeView_ExcelToPdf_Demo" href="ExcelToPdf" title="Convert Excel to PDF">Convert Excel XLSX to PDF</a></li>
+      <li><a id="treeView_AddExcelToPdfDocuments" href="AddExcelToPdfDocuments" title="Add Excel Workbooks to PDF Documents">Add Excel Workbooks to PDF Documents</a></li>
+      <li><a id="treeView_ExcelToMarkdown_Demo" href="ExcelToMarkdown" title="Convert Excel to Markdown">Convert Excel XLSX to Markdown</a></li>
+    </ul>
+  </div>
+  <div class="tree-group" id="treeView_RtfToPdf">
+    <button type="button" class="tree-toggle" aria-expanded="false" aria-controls="treeView_RtfToPdf_Nodes" onclick="ToggleTreeViewNode('treeView_RtfToPdf')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="RtfToPdf" title="RTF to PDF">RTF to PDF</a>
+    <ul class="tree-items" id="treeView_RtfToPdf_Nodes">
+      <li><a id="treeView_RtfToPdf_Demo" href="RtfToPdf" title="Convert RTF to PDF">Convert RTF to PDF</a></li>
+      <li><a id="treeView_RtfToPdfWithDocumentHeaders" href="RtfToPdfWithDocumentHeaders" title="Convert RTF to PDF with Document Headers and Footers">RTF to PDF with Document Headers</a></li>
+      <li><a id="treeView_AddRtfToPdfDocuments" href="AddRtfToPdfDocuments" title="Add RTF Documents to PDF Documents">Add RTF Documents to PDF Documents</a></li>
+      <li><a id="treeView_RtfToMarkdown_Demo" href="RtfToMarkdown" title="Convert RTF to Markdown">Convert RTF to Markdown</a></li>
+    </ul>
+  </div>
+  <div class="tree-group" id="treeView_MarkdownToPdf">
+    <button type="button" class="tree-toggle" aria-expanded="false" aria-controls="treeView_MarkdownToPdf_Nodes" onclick="ToggleTreeViewNode('treeView_MarkdownToPdf')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="MarkdownToPdf" title="Markdown to PDF">Markdown to PDF</a>
+    <ul class="tree-items" id="treeView_MarkdownToPdf_Nodes">
+      <li><a id="treeView_MarkdownToPdf_Demo" href="MarkdownToPdf" title="Convert Markdown to PDF">Convert Markdown to PDF</a></li>
+      <li><a id="treeView_AddMarkdownToPdfDocuments" href="AddMarkdownToPdfDocuments" title="Add Markdown Content to PDF Documents">Add Markdown Content to PDF Documents</a></li>
+    </ul>
+  </div>
+  <div class="tree-group" id="treeView_PdfToText">
+    <button type="button" class="tree-toggle" aria-expanded="false" aria-controls="treeView_PdfToText_Nodes" onclick="ToggleTreeViewNode('treeView_PdfToText')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="PdfToText" title="PDF to Text">PDF to Text</a>
+    <ul class="tree-items" id="treeView_PdfToText_Nodes">
+      <li><a id="treeView_PdfToText_Demo" href="PdfToText" title="Convert PDF to Text">Convert PDF to Text</a></li>
+    </ul>
+  </div>
+  <div class="tree-group" id="treeView_PdfToMarkdown">
+    <button type="button" class="tree-toggle" aria-expanded="false" aria-controls="treeView_PdfToMarkdown_Nodes" onclick="ToggleTreeViewNode('treeView_PdfToMarkdown')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="PdfToMarkdown" title="PDF to Markdown">PDF to Markdown</a>
+    <ul class="tree-items" id="treeView_PdfToMarkdown_Nodes">
+      <li><a id="treeView_PdfToMarkdown_Demo" href="PdfToMarkdown" title="Convert PDF to Markdown">Convert PDF to Markdown</a></li>
+      <li><a id="treeView_TaggedPdfToMarkdown_Demo" href="TaggedPdfToMarkdown" title="Convert Tagged PDF to Markdown">Convert Tagged PDF to Markdown</a></li>
+    </ul>
+  </div>
+  <div class="tree-group" id="treeView_FindPdfText">
+    <button type="button" class="tree-toggle" aria-expanded="false" aria-controls="treeView_FindPdfText_Nodes" onclick="ToggleTreeViewNode('treeView_FindPdfText')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="FindPdfText" title="Find PDF Text">Find PDF Text</a>
+    <ul class="tree-items" id="treeView_FindPdfText_Nodes">
+      <li><a id="treeView_FindPdfText_Demo" href="FindPdfText" title="Find and Highlight Text in PDF">Find and Highlight Text in PDF</a></li>
+    </ul>
+  </div>
+  <div class="tree-group" id="treeView_PdfToImage">
+    <button type="button" class="tree-toggle" aria-expanded="false" aria-controls="treeView_PdfToImage_Nodes" onclick="ToggleTreeViewNode('treeView_PdfToImage')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="PdfToImage" title="PDF to Image">PDF to Image</a>
+    <ul class="tree-items" id="treeView_PdfToImage_Nodes">
+      <li><a id="treeView_PdfToImage_Demo" href="PdfToImage" title="Convert PDF to Image">Convert PDF to Image</a></li>
+    </ul>
+  </div>
+  <div class="tree-group" id="treeView_ExtractPdfImages">
+    <button type="button" class="tree-toggle" aria-expanded="false" aria-controls="treeView_ExtractPdfImages_Nodes" onclick="ToggleTreeViewNode('treeView_ExtractPdfImages')"><span class="sr">Toggle</span></button>
+    <a class="tree-head" href="ExtractPdfImages" title="Extract PDF Images">Extract PDF Images</a>
+    <ul class="tree-items" id="treeView_ExtractPdfImages_Nodes">
+      <li><a id="treeView_ExtractPdfImages_Demo" href="ExtractPdfImages" title="Extract Images from PDF">Extract Images from PDF</a></li>
+    </ul>
+  </div>
+</nav>
+            </div>
+        </aside>
+        <main class="demo-main">
+            @RenderBody()
+        </main>
+    </div>
+
+</body>
+</html>
