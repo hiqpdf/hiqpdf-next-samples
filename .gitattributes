@@ -1,0 +1,5 @@
+# Test documents and view markup are left out when the languages are counted
+*.rtf -linguist-detectable
+*.html -linguist-detectable
+*.htm -linguist-detectable
+*.cshtml -linguist-detectable
