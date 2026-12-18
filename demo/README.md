@@ -1,6 +1,6 @@
 # HiQPdf Next demo applications
 
-The source code of the `HiQPdf-Next-v19.1.0.zip` archive from the [downloads page](https://www.hiqpdf.com/downloads), unchanged: an ASP.NET Core application with a page for every feature of the library and a console application that converts a URL to PDF.
+The source code of the `HiQPdf-Next-v19.4.1.zip` archive from the [downloads page](https://www.hiqpdf.com/downloads), unchanged: an ASP.NET Core application with a page for every feature of the library and a console application that converts a URL to PDF.
 
 ## How the projects are organized
 
@@ -27,7 +27,7 @@ The application that runs online at [hiqpdf.com](https://www.hiqpdf.com/hiqpdf-n
 - HTML to PDF: page layout, headers and footers, table of contents, outlines and links, page breaks, web fonts, cookies, HTTP headers, GET and POST, proxy, conversion triggering, parallel conversions, PDF/UA and PDF/A, security, viewer settings, digital signatures, electronic invoices, PDF forms from HTML forms
 - HTML to image and HTML to Markdown
 - Word, Excel, RTF and Markdown to PDF, and Word, Excel and RTF to Markdown
-- Creating PDF documents from code and editing existing ones: text, images, shapes, HTML, annotations, attachments, forms, stamps, page operations, merge and split, signing
+- Creating PDF documents from code and editing existing ones: text, images, shapes, HTML, annotations, attachments, forms, stamps, page operations, merge and split, signing, reading the signatures back, conversion to PDF/A and file size reduction
 - Redaction and accessibility tagging
 - PDF to text, to image and to Markdown, text search and image extraction
 - Global Settings, where the serial number and the settings of the HTML renderer are changed while the application runs, and HTML to PDF Benchmark, which measures conversions running on several threads

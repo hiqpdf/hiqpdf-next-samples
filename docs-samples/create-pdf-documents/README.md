@@ -10,10 +10,11 @@ Source topic: https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/html/creat
 | `Sample2.cs` | Create, Render Elements and Save PDF Documents | 9 |
 | `Sample3.cs` | Add New PDF Pages | 2 |
 | `Sample4.cs` | Add New PDF Pages | 5 |
-| `Sample5.cs` | Save the PDF Document | 4 |
-| `Sample6.cs` | Save the PDF Document | 2 |
-| `Sample7.cs` | Save the PDF Document | 1 |
+| `Sample5.cs` | Add New PDF Pages | 6 |
+| `Sample6.cs` | Save the PDF Document | 4 |
+| `Sample7.cs` | Save the PDF Document | 2 |
 | `Sample8.cs` | Save the PDF Document | 1 |
-| `Sample9.cs` | Dispose the PdfDocument | 2 |
-| `Sample10.cs` | Dispose the PdfDocument | 3 |
-| `Sample11.cs` | Code Sample - Create PDF Documents with Text and Images | 232 |
+| `Sample9.cs` | Save the PDF Document | 1 |
+| `Sample10.cs` | Dispose the PdfDocument | 2 |
+| `Sample11.cs` | Dispose the PdfDocument | 3 |
+| `Sample12.cs` | Code Sample - Create PDF Documents with Text and Images | 232 |

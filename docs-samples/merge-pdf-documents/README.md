@@ -9,4 +9,5 @@ Source topic: https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/html/merge
 | `Sample1.cs` | Add Documents and Pages | 12 |
 | `Sample2.cs` | Form Fields and Bookmarks | 4 |
 | `Sample3.cs` | Properties of the Merged Document | 7 |
-| `Sample4.cs` | Code Sample - Merge PDF Documents | 220 |
+| `Sample4.cs` | Attached Files and Properties Taken from the Merged Documents | 14 |
+| `Sample5.cs` | Code Sample - Merge PDF Documents | 220 |

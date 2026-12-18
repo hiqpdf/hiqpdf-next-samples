@@ -8,12 +8,12 @@
 
 This repository holds C# code for it in four forms:
 
-- **`quickstarts/`**: 34 short console samples. Each one shows a single feature, takes no arguments and writes its result to a folder.
-- **`docs-samples/`**: the 612 code samples of 114 documentation topics, saved as files. Use them when you need the exact code of a topic.
+- **`quickstarts/`**: 39 short console samples. Each one shows a single feature, takes no arguments and writes its result to a folder.
+- **`docs-samples/`**: the 654 code samples of 122 documentation topics, saved as files. Use them when you need the exact code of a topic.
 - **`demo/`**: the ASP.NET Core demo application that runs online at hiqpdf.com, with the code of every page, and a console demo that converts a URL to PDF.
 - **`classic-demo/`**: the ASP.NET Core demo of HiQPdf Classic, running its Classic code on the Next engine.
 
-All the code targets HiQPdf Next 19.1 and the `HiQPdf.Next` namespace.
+All the code targets HiQPdf Next 19.4 and the `HiQPdf.Next` namespace.
 
 ## Try it in two commands
 
@@ -87,6 +87,11 @@ Every sample is one file in `quickstarts/Samples`. The name in the first column 
 | [`PdfProcessor.ExtractImages`](quickstarts/Samples/PdfProcessor.ExtractImages.cs) | save the images stored inside a PDF |
 | [`PdfProcessor.PdfToMarkdown`](quickstarts/Samples/PdfProcessor.PdfToMarkdown.cs) | convert a PDF to Markdown: headings, lists, tables and links detected in the page content, images saved as PNG files |
 | [`TaggedPdfToMarkdown`](quickstarts/Samples/TaggedPdfToMarkdown.cs) | convert a tagged PDF to Markdown from its structure tree; the sample report is tagged first |
+| [`PdfOptimizer`](quickstarts/Samples/PdfOptimizer.cs) | optimize the size of a PDF and show both sizes |
+| [`PdfStandardConverter`](quickstarts/Samples/PdfStandardConverter.cs) | convert a PDF that already exists to PDF/A-2b and show the open issues |
+| [`PdfEditor.ReadDetails`](quickstarts/Samples/PdfEditor.ReadDetails.cs) | show the signatures, attached files and annotations found in a PDF |
+| [`PdfRedactor.TextLines`](quickstarts/Samples/PdfRedactor.TextLines.cs) | show the text lines of one page and where they are |
+| [`PdfProcessor.Printers`](quickstarts/Samples/PdfProcessor.Printers.cs) | show the installed printers and what the default printer supports, with no print job |
 
 The input files are in `quickstarts/Files`: a Word document, an Excel workbook, an RTF and a Markdown document, a PDF with text and images, a report without tags, an invoice as HTML and as EN 16931 XML, an HTML page with signature marks, and `hiqpdf.pfx`, a self-signed certificate for the signature samples (password `hiqpdf`). The certificate is for tests only.
 
@@ -106,7 +111,7 @@ Each folder under `docs-samples` is one topic of the [HiQPdf Next documentation]
 | [Add HTML in Header and Footer with Page Numbers](docs-samples/html-header-footer) | 5 |
 | [Add HTML Stamp with Page Numbering to Existing PDF](docs-samples/stamp-with-html-existing-pdf) | 3 |
 | [Add HTML Stamp with Page Numbering to Generated PDF](docs-samples/stamp-with-html-generated-pdf) | 4 |
-| [Add HTML to Existing PDF](docs-samples/add-html-to-existing-pdf) | 3 |
+| [Add HTML to Existing PDF](docs-samples/add-html-to-existing-pdf) | 4 |
 | [Add Images to Existing PDF](docs-samples/add-images-to-existing-pdf) | 1 |
 | [Add Link Annotations to Existing PDF](docs-samples/add-link-annotations-to-existing-pdf) | 2 |
 | [Add Markdown Content to PDF Documents](docs-samples/add-markdown-content-to-pdf-documents) | 3 |
@@ -124,9 +129,11 @@ Each folder under `docs-samples` is one topic of the [HiQPdf Next documentation]
 | [Auto Create Table of Contents](docs-samples/auto-create-table-of-contents) | 10 |
 | [Auto Tag PDF for Accessibility](docs-samples/auto-tag-pdf-for-accessibility) | 5 |
 | [Build and Publish Demo Applications](docs-samples/build-and-publish-demo-applications) | 33 |
+| [Change the Page Boxes of Existing PDF](docs-samples/change-page-boxes-of-existing-pdf) | 2 |
 | [Control Page Breaks in PDF with CSS Attributes](docs-samples/page-breaks-control) | 2 |
 | [Convert Excel XLSX to Markdown](docs-samples/convert-excel-xlsx-to-markdown) | 9 |
 | [Convert Excel XLSX to PDF](docs-samples/convert-excel-xlsx-to-pdf) | 26 |
+| [Convert Existing PDF to PDF/A](docs-samples/convert-pdf-documents-to-pdfa) | 4 |
 | [Convert HTML Documents with Web Fonts](docs-samples/web-fonts) | 1 |
 | [Convert HTML through a Proxy Server](docs-samples/convert-html-through-proxy) | 1 |
 | [Convert HTML to Markdown](docs-samples/convert-html-to-markdown) | 8 |
@@ -149,17 +156,17 @@ Each folder under `docs-samples` is one topic of the [HiQPdf Next documentation]
 | [Create Electronic Invoices from Word](docs-samples/create-electronic-invoices-from-word) | 1 |
 | [Create Factur-X, ZUGFeRD and XRechnung Electronic Invoices](docs-samples/create-electronic-invoice-pdf) | 1 |
 | [Create Outlines, Internal Links and Table of Contents in PDF](docs-samples/auto-outlines-and-links) | 3 |
-| [Create PDF Documents](docs-samples/create-pdf-documents) | 11 |
+| [Create PDF Documents](docs-samples/create-pdf-documents) | 12 |
 | [Create PDF Documents with File Attachments](docs-samples/create-pdf-documents-with-file-attachments) | 4 |
 | [Create PDF Documents with Gradient Fills](docs-samples/create-pdf-documents-with-gradient-fills) | 3 |
 | [Create PDF Documents with HTML as Image](docs-samples/create-pdf-documents-with-html-as-image) | 4 |
-| [Create PDF Documents with HTML Content](docs-samples/create-pdf-documents-with-html-content) | 5 |
+| [Create PDF Documents with HTML Content](docs-samples/create-pdf-documents-with-html-content) | 6 |
 | [Create PDF Documents with Images](docs-samples/create-pdf-documents-with-images) | 5 |
 | [Create PDF Documents with Link Annotations](docs-samples/create-pdf-documents-with-link-annotations) | 3 |
 | [Create PDF Documents with Pages of Other PDF Documents](docs-samples/create-pdf-documents-with-pdf-pages) | 2 |
 | [Create PDF Documents with Polylines, Polygons and Paths](docs-samples/create-pdf-documents-with-paths-and-polygons) | 2 |
 | [Create PDF Documents with Shapes](docs-samples/create-pdf-documents-with-shapes) | 2 |
-| [Create PDF Documents with Text](docs-samples/create-pdf-documents-with-text) | 10 |
+| [Create PDF Documents with Text](docs-samples/create-pdf-documents-with-text) | 12 |
 | [Create PDF Documents with Text Annotations](docs-samples/create-pdf-documents-with-text-annotations) | 3 |
 | [Create PDF Forms from Code](docs-samples/create-pdf-forms-from-code) | 3 |
 | [Create PDF Forms from HTML Forms](docs-samples/create-pdf-forms-from-html-forms) | 2 |
@@ -168,6 +175,7 @@ Each folder under `docs-samples` is one topic of the [HiQPdf Next documentation]
 | [Digitally Sign Existing PDF](docs-samples/sign-existing-pdf) | 3 |
 | [Extract Images from PDF](docs-samples/extract-images-from-pdf) | 24 |
 | [Fill, Flatten and Edit PDF Forms](docs-samples/fill-flatten-and-edit-pdf-forms) | 4 |
+| [Get the Text Lines and Words of PDF Pages with Their Positions](docs-samples/get-text-lines-and-words-with-positions) | 3 |
 | [Getting Started with HiQPdf Next for .NET on Linux](docs-samples/getting-started-on-linux) | 9 |
 | [Getting Started with HiQPdf Next for .NET on macOS](docs-samples/getting-started-on-macos) | 5 |
 | [Getting Started with HiQPdf Next for .NET on Windows](docs-samples/getting-started-on-windows) | 5 |
@@ -176,21 +184,26 @@ Each folder under `docs-samples` is one topic of the [HiQPdf Next documentation]
 | [HTML to PDF Rendering Modes and the Persistent Rendering Engine](docs-samples/html-to-pdf-rendering-modes) | 3 |
 | [HTTP GET and POST Requests](docs-samples/http-get-and-post) | 1 |
 | [License Installation](docs-samples/install-license) | 1 |
-| [Merge PDF Documents](docs-samples/merge-pdf-documents) | 4 |
+| [List, Extract and Remove Attached Files of Existing PDF](docs-samples/list-extract-and-remove-attached-files) | 4 |
+| [Merge PDF Documents](docs-samples/merge-pdf-documents) | 5 |
 | [Migrate HTML to PDF Page Setup and Headers from HiQPdf Classic](docs-samples/migrate-html-to-pdf-from-classic) | 6 |
 | [Overview of HiQPdf Next for .NET](docs-samples/hiqpdf-next-overview) | 3 |
 | [PDF Digital Signatures](docs-samples/pdf-digital-signatures) | 2 |
 | [PDF Security Settings](docs-samples/pdf-security-settings) | 2 |
 | [PDF Viewer Settings](docs-samples/pdf-viewer-settings) | 3 |
 | [Preserve HTML Form Values in PDF](docs-samples/preserve-html-form-values) | 1 |
+| [Print PDF Documents](docs-samples/print-pdf-files) | 9 |
 | [Publish HiQPdf Next ASP.NET Demo to Docker on Linux](docs-samples/publish-to-docker-on-linux) | 14 |
 | [Publish HiQPdf Next ASP.NET Demo to Docker on Windows](docs-samples/publish-to-docker-on-windows) | 9 |
+| [Read the Digital Signatures of Existing PDF](docs-samples/read-digital-signatures-of-existing-pdf) | 3 |
+| [Read, Change and Remove Annotations of Existing PDF](docs-samples/read-change-and-remove-pdf-annotations) | 4 |
 | [Redact Areas and Pages of PDF](docs-samples/redact-areas-and-pages-in-pdf) | 3 |
-| [Redact Text and Personal Data in PDF](docs-samples/redact-text-and-personal-data-in-pdf) | 4 |
+| [Redact Text and Personal Data in PDF](docs-samples/redact-text-and-personal-data-in-pdf) | 5 |
+| [Reduce the File Size of Existing PDF](docs-samples/optimize-pdf-file-size) | 4 |
 | [Repeat HTML Tables Header and Footer in PDF Pages](docs-samples/repeat-html-table-header) | 2 |
 | [Retrieve HTML Element Positions in PDF](docs-samples/retrieve-html-element-positions-in-pdf) | 2 |
 | [Retrieve HTML to PDF Conversion Information](docs-samples/retrieve-html-to-pdf-conversion-information) | 2 |
-| [Search for Text in PDF](docs-samples/search-for-text-in-pdf) | 18 |
+| [Search for Text in PDF](docs-samples/search-for-text-in-pdf) | 19 |
 | [Select HTML Elements to Convert to Image](docs-samples/select-html-elements-to-convert-to-image) | 1 |
 | [Select HTML Elements to Convert to PDF](docs-samples/select-html-elements-to-convert-to-pdf) | 1 |
 | [Select HTML Elements to Exclude from Image](docs-samples/select-html-elements-to-exclude-from-image) | 1 |
@@ -199,7 +212,7 @@ Each folder under `docs-samples` is one topic of the [HiQPdf Next documentation]
 | [Set Conversion Triggering Mode](docs-samples/triggering-mode) | 3 |
 | [Set HTTP Request Cookies](docs-samples/custom-http-cookies) | 1 |
 | [Set HTTP Request Headers](docs-samples/custom-http-headers) | 1 |
-| [Split PDF Documents](docs-samples/split-pdf-documents) | 3 |
+| [Split PDF Documents](docs-samples/split-pdf-documents) | 4 |
 | [Transfer HTML Form Values to Another Page](docs-samples/transfer-html-form-values) | 1 |
 | [Using HiQPdf Next for .NET in Amazon ECS on AWS Fargate](docs-samples/publish-to-amazon-ecs) | 9 |
 | [Using HiQPdf Next for .NET in AWS Elastic Beanstalk on Linux](docs-samples/publish-to-aws-elastic-beanstalk-linux) | 4 |

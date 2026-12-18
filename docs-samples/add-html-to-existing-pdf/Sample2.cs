@@ -1,10 +1,8 @@
-htmlElement.Converter.MediaType = "print";
-htmlElement.Converter.Document.GenerateDocumentOutline = true;
-htmlElement.HtmlElementsInfoSelector = "h1, h2";
-
-PdfHtmlRenderInfo htmlRenderInfo = pdfEditor.AddHtml(1, htmlElement);
-foreach (HtmlElementInfo elementInfo in htmlRenderInfo.HtmlElementsInfo.Elements)
+PdfHtmlElement narrowHtmlElement = new PdfHtmlElement("<p style='font-size:12px'>Text at its CSS size</p>", null)
 {
-    foreach (PdfRenderedRectangle rectangle in elementInfo.RenderedRectangles)
-        Console.WriteLine("{0} on page {1} at {2}", elementInfo.TagName, rectangle.PageNumber, rectangle.Bounds);
-}
+    X = 36,
+    Y = crtYPos,
+    Width = 200,
+    // Laid out in a window 200 points wide and rendered without scaling
+    LayoutAtElementWidth = true
+};

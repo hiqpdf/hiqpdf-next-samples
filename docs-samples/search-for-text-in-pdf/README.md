@@ -23,4 +23,5 @@ Source topic: https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/html/searc
 | `Sample15.cs` | Asynchronous Methods to Find Text in PDF | 2 |
 | `Sample16.cs` | Asynchronous Methods to Find Text in PDF | 2 |
 | `Sample17.cs` | Conversion Info | 1 |
-| `Sample18.cs` | Code Sample - Find Text in PDF | 154 |
+| `Sample18.cs` | Search with the PDF Redactor | 5 |
+| `Sample19.cs` | Code Sample - Find Text in PDF | 154 |

@@ -24,7 +24,7 @@
 
   <ItemGroup>
     <!-- Windows x64 -->
-    <PackageReference Include="HiQPdf.Next.Windows" Version="19.1.0" />
+    <PackageReference Include="HiQPdf.Next.Windows" Version="19.4.1" />
   </ItemGroup>
 
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />

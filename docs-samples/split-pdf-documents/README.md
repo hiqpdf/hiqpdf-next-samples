@@ -1,6 +1,6 @@
 # Split PDF Documents
 
-The PdfSplit class extracts pages from an existing PDF document, removes pages from it and splits it in several documents, by a number of pages or by page ranges. The extracted pages keep their content, links, bookmarks, form fields and annotations. The document is loaded from a file or from memory, with the password of a protected document and PageCount gives its number of pages.
+The PdfSplit class extracts pages from an existing PDF document, removes pages from it and splits it in several documents, by a number of pages or by page ranges. The extracted pages keep their content, links, bookmarks, form fields and annotations. The document is loaded from a file or from memory, with the password of a protected document and PdfSplit.PageCount gives its number of pages.
 
 Source topic: https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/html/split-pdf-documents.htm
 
@@ -8,4 +8,5 @@ Source topic: https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/html/split
 | --- | --- | --- |
 | `Sample1.cs` | Extract and Remove Pages | 9 |
 | `Sample2.cs` | Split in Several Documents | 5 |
-| `Sample3.cs` | Code Sample - Split PDF Documents | 210 |
+| `Sample3.cs` | Split in Several Documents | 1 |
+| `Sample4.cs` | Code Sample - Split PDF Documents | 210 |

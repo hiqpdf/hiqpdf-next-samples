@@ -8,5 +8,6 @@ Source topic: https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/html/redac
 | --- | --- | --- |
 | `Sample1.cs` | Redact Texts | 9 |
 | `Sample2.cs` | Redact Personal Data | 10 |
-| `Sample3.cs` | Redaction Marks for a Review | 5 |
-| `Sample4.cs` | Code Sample - Redact Text and Personal Data | 220 |
+| `Sample3.cs` | Search in a Task | 7 |
+| `Sample4.cs` | Redaction Marks for a Review | 5 |
+| `Sample5.cs` | Code Sample - Redact Text and Personal Data | 220 |

@@ -7,7 +7,8 @@ Source topic: https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/html/creat
 | File | Section | Lines |
 | --- | --- | --- |
 | `Sample1.cs` | Position and Width | 11 |
-| `Sample2.cs` | Converter Settings | 2 |
-| `Sample3.cs` | Table of Contents | 6 |
-| `Sample4.cs` | Positions of the HTML Elements | 8 |
-| `Sample5.cs` | Code Sample - Create PDF Documents with HTML Content | 242 |
+| `Sample2.cs` | Position and Width | 8 |
+| `Sample3.cs` | Converter Settings | 2 |
+| `Sample4.cs` | Table of Contents | 6 |
+| `Sample5.cs` | Positions of the HTML Elements | 8 |
+| `Sample6.cs` | Code Sample - Create PDF Documents with HTML Content | 242 |

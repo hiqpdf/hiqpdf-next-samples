@@ -17,7 +17,7 @@
 
   <ItemGroup>
     <!-- Windows ARM64 -->
-    <PackageReference Include="HiQPdf.Next.Windows.Arm64" Version="19.1.0" />
+    <PackageReference Include="HiQPdf.Next.Windows.Arm64" Version="19.4.1" />
   </ItemGroup>
 
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />

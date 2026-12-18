@@ -17,8 +17,8 @@
 
   <ItemGroup>
     <!-- One application for two platforms: add the package of each platform you target -->
-    <PackageReference Include="HiQPdf.Next.Windows" Version="19.1.0" />
-    <PackageReference Include="HiQPdf.Next.Linux" Version="19.1.0" />
+    <PackageReference Include="HiQPdf.Next.Windows" Version="19.4.1" />
+    <PackageReference Include="HiQPdf.Next.Linux" Version="19.4.1" />
   </ItemGroup>
 
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />

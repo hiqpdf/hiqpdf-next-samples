@@ -7,5 +7,6 @@ Source topic: https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/html/add-h
 | File | Section | Lines |
 | --- | --- | --- |
 | `Sample1.cs` | Position, Width and Continuation | 17 |
-| `Sample2.cs` | Converter Settings and Element Positions | 10 |
-| `Sample3.cs` | Code Sample - Add HTML to Existing PDF | 257 |
+| `Sample2.cs` | Position, Width and Continuation | 8 |
+| `Sample3.cs` | Converter Settings and Element Positions | 10 |
+| `Sample4.cs` | Code Sample - Add HTML to Existing PDF | 257 |
