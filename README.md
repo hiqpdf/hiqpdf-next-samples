@@ -6,12 +6,13 @@
 
 [HiQPdf Next](https://www.hiqpdf.com/hiqpdf-next-dotnet) is a .NET library that converts HTML, Word, Excel, RTF and Markdown to PDF, creates and edits PDF documents, and reads them back as text, images or Markdown. It runs on Windows, Linux and macOS, on x64 and ARM64.
 
-This repository holds C# code for it in four forms:
+This repository holds C# code for it in five forms:
 
 - **`quickstarts/`**: 39 short console samples. Each one shows a single feature, takes no arguments and writes its result to a folder.
 - **`docs-samples/`**: the 654 code samples of 122 documentation topics, saved as files. Use them when you need the exact code of a topic.
 - **`demo/`**: the ASP.NET Core demo application that runs online at hiqpdf.com, with the code of every page, and a console demo that converts a URL to PDF.
 - **`classic-demo/`**: the ASP.NET Core demo of HiQPdf Classic, running its Classic code on the Next engine.
+- **`migration/`**: `DinkToPdfAdapter.cs`, a source file that lets DinkToPdf code run on HiQPdf Next as it is.
 
 All the code targets HiQPdf Next 19.4 and the `HiQPdf.Next` namespace.
 
@@ -97,7 +98,7 @@ The input files are in `quickstarts/Files`: a Word document, an Excel workbook, 
 
 ## The documentation samples
 
-Each folder under `docs-samples` is one topic of the [HiQPdf Next documentation](https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/). Inside it, `README.md` links to the topic and lists the samples in the order of the topic, and every sample is a file of its own: C#, shell, Dockerfile, HTML, XML, JSON or YAML. The samples are the text of the documentation. Many are fragments of a controller or of a page, so read them next to the topic.
+Each folder under `docs-samples` is one topic of the [HiQPdf Next documentation](https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/). Inside it, `README.md` links to the topic and lists the samples in the order of the topic, and every sample is a file of its own: C#, shell, Dockerfile, HTML, XML, JSON or YAML. The `README.md` also has the code of each sample below the list, so a topic can be read in one page. The samples are the text of the documentation. Many are fragments of a controller or of a page, so read them next to the topic.
 
 | Topic | Samples |
 |---|---|
@@ -235,6 +236,10 @@ The two folders below hold the source code of the archives from the [downloads p
 | [`classic-demo/AspNetDemo`](classic-demo) | The HiQPdf Classic demo, written with the Classic API in the `HiQPdf` namespace and built on the `HiQPdf.Windows`, `HiQPdf.Linux` and `HiQPdf.MacOS` packages, which render with the engine of HiQPdf Next | `dotnet run --project HiQPdf_Classic_AspNetDemo_Windows_net10.0.csproj`, opens `http://localhost:28150` |
 
 Replace `Windows` in the project name with your platform. The ASP.NET demos are started with `dotnet run`, from Visual Studio or from a publish folder, because a build does not copy their `wwwroot` folder to `bin`. [`demo/README.md`](demo/README.md) and [`classic-demo/README.md`](classic-demo/README.md) have the details.
+
+## DinkToPdf projects
+
+A project that uses DinkToPdf or Haukcode.WkHtmlToPdfDotNet can run on HiQPdf Next with its code unchanged: [`migration/dinktopdf`](migration/dinktopdf) contains `DinkToPdfAdapter.cs`, a source file that declares the same classes and converts with HiQPdf Next, a console sample, and the settings it applies.
 
 ## Where to go next
 

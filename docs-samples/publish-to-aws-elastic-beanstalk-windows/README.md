@@ -8,3 +8,29 @@ Source topic: https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/html/publi
 | --- | --- | --- |
 | `Sample1.sh` | Publish and Package the Application | 1 |
 | `Sample2.json` | Publish and Package the Application | 15 |
+
+## Sample1.sh - Publish and Package the Application
+
+```bash
+dotnet publish -c Release -r win-x64 --self-contained false -o publish
+```
+
+## Sample2.json - Publish and Package the Application
+
+```json
+{
+  "manifestVersion": 1,
+  "deployments": {
+    "aspNetCoreWeb": [
+      {
+        "name": "hiqpdf-app",
+        "parameters": {
+          "appBundle": "site.zip",
+          "iisPath": "/",
+          "iisWebSite": "Default Web Site"
+        }
+      }
+    ]
+  }
+}
+```

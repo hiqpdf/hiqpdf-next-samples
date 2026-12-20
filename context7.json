@@ -4,7 +4,8 @@
   "description": "Runnable C# samples for HiQPdf Next, a PDF library for .NET on Windows, Linux and macOS: HTML to PDF and to image, Word, Excel, RTF and Markdown to PDF, conversions to Markdown, PDF/UA and PDF/A, electronic invoices, PAdES signatures, PDF creation and editing, forms, merge and split, redaction, accessibility tagging, text and image extraction, and deployment to Docker, Azure, AWS, Google Cloud and Kubernetes",
   "folders": [
     "quickstarts",
-    "docs-samples"
+    "docs-samples",
+    "migration"
   ],
   "excludeFolders": [
     "quickstarts/Files",
@@ -19,6 +20,7 @@
     "Create a new converter object for every conversion; a converter cannot be used twice",
     "ConvertUrlToMemory and ConvertHtmlToMemory return the PDF as a byte array; each conversion method has an Async variant",
     "Code written for HiQPdf Classic (the HiQPdf namespace) runs on the Next engine without edits when the project references HiQPdf.Windows, HiQPdf.Linux or HiQPdf.MacOS",
-    "The samples here are code that runs; the API rules written for coding assistants are in https://github.com/hiqpdf/hiqpdf-agent-skills"
+    "The samples here are code that runs; the API rules written for coding assistants are in https://github.com/hiqpdf/hiqpdf-agent-skills",
+    "To move a DinkToPdf or Haukcode.WkHtmlToPdfDotNet project to HiQPdf Next without editing its code, add the source file migration/dinktopdf/DinkToPdfAdapter.cs and remove the DinkToPdf package"
   ]
 }

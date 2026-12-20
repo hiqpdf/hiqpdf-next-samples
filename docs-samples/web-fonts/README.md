@@ -7,3 +7,7 @@ Source topic: https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/html/web-f
 | File | Section | Lines |
 | --- | --- | --- |
 | `Sample1.html` | HTML Document with Web Fonts | 271 |
+
+## Sample1.html - HTML Document with Web Fonts
+
+A HTML page of 271 lines; see the file [`Sample1.html`](Sample1.html).

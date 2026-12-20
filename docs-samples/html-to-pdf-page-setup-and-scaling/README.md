@@ -21,3 +21,223 @@ Source topic: https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/html/html-
 | `Sample13.cs` | A Page in Its Mobile Layout | 13 |
 | `Sample14.cs` | A Receipt on One Page of Fixed Width | 15 |
 | `Sample15.cs` | Options Set After a Layout Method | 8 |
+
+## Sample1.cs - FitBrowserWindowToPage
+
+```csharp
+// A4 portrait, the desktop layout of the page scaled to the page width: the settings of a new converter
+converter.FitBrowserWindowToPage(PdfPageSize.A4);
+
+// Letter landscape, a 1280 pixel window
+converter.FitBrowserWindowToPage(PdfPageSize.Letter, PdfPageOrientation.Landscape, 1280);
+```
+
+## Sample2.cs - LayoutAtPageWidth
+
+```csharp
+// An invoice template designed for A4
+converter.LayoutAtPageWidth(PdfPageSize.A4);
+
+// A template whose @page rule sets the paper size
+converter.LayoutAtPageWidth(PdfPageSize.A4, PdfPageOrientation.Portrait, preferCssPageSize: true);
+
+// A template with a print style sheet
+converter.LayoutAtPageWidth(PdfPageSize.A4, PdfPageOrientation.Portrait, mediaType: "print");
+
+// A web page laid out at the width of a landscape page
+converter.LayoutAtPageWidth(PdfPageSize.A4, PdfPageOrientation.Landscape);
+```
+
+## Sample3.cs - PrintLikeChrome
+
+```csharp
+converter.PrintLikeChrome(PdfPageSize.Letter);
+```
+
+## Sample4.cs - PrintLikeChrome
+
+```csharp
+// The same as converter.PrintLikeChrome(PdfPageSize.Letter)
+converter.Document.Margins = new PdfMargins(28);
+converter.Document.PrintBackgrounds = false;
+converter.LayoutAtPageWidth(PdfPageSize.Letter, PdfPageOrientation.Portrait, false, "print");
+```
+
+## Sample5.cs - SinglePageOfWidth
+
+```csharp
+// A receipt for 80 mm paper, 5 mm margins
+converter.SinglePageOfWidth(227, 14);
+```
+
+## Sample6.cs - PageWidthFromBrowserWindow
+
+```csharp
+// A 768 point wide page (1024 pixels), the content drawn 1:1, paginated at the A4 height
+converter.PageWidthFromBrowserWindow();
+
+// The whole page on one PDF page
+converter.PageWidthFromBrowserWindow(1024, singlePage: true);
+```
+
+## Sample7.cs - One PDF Page for the Whole Content
+
+```csharp
+HtmlToPdf converter = new HtmlToPdf();
+
+// The page width follows the browser width, the page height follows the content
+converter.PageWidthFromBrowserWindow(1024, singlePage: true);
+
+byte[] pdf = converter.ConvertUrlToMemory(url);
+
+// The same settings made one by one
+converter.BrowserWidth = 1024;
+converter.Document.AutoResizePdfPageWidth = true;
+converter.Document.AutoResizePdfPageHeight = true;
+```
+
+## Sample8.cs - A Web Page on A4 or Letter with Its Desktop Layout
+
+```csharp
+HtmlToPdf converter = new HtmlToPdf();
+
+// A4 portrait page, the 1024 pixel browser window scaled to it
+converter.FitBrowserWindowToPage(PdfPageSize.A4);
+
+byte[] pdf = converter.ConvertUrlToMemory("https://www.hiqpdf.com");
+
+// The same settings made one by one
+converter.Document.AutoResizePdfPageWidth = false;
+converter.Document.PageSize = PdfPageSize.A4;
+converter.Document.PageOrientation = PdfPageOrientation.Portrait;
+// Lay the page out at 793 / 0.7747 = 1024 pixels and draw it at 77.47 percent
+converter.BrowserZoom = 77.47;
+converter.BrowserWidth = 1024;
+```
+
+## Sample9.cs - An HTML Template Designed for the Paper Size
+
+```csharp
+HtmlToPdf converter = new HtmlToPdf();
+
+// Margins in points; a @page rule in the template overrides them
+converter.Document.Margins = new PdfMargins(36, 36, 36, 36);
+
+// The exact page size, the template laid out at the page width with its print style sheet;
+// preferCssPageSize lets a @page { size } rule in the template decide the page size
+converter.LayoutAtPageWidth(PdfPageSize.A4, PdfPageOrientation.Portrait, preferCssPageSize: true, mediaType: "print");
+
+byte[] pdf = converter.ConvertHtmlToMemory(invoiceHtml, baseUrl);
+
+// The same settings made one by one
+converter.Document.AutoResizePdfPageWidth = false;
+converter.Document.AutoResizePdfPageHeight = false;
+converter.Document.PageSize = PdfPageSize.A4;
+converter.MediaType = "print";
+// Viewer width equal to the content width: (595 - 72) * 4 / 3 = 697 pixels
+converter.BrowserWidth = 697;
+converter.Document.PreferCssPageSize = true;
+```
+
+## Sample10.cs - An HTML Page Converted at Its Exact Pixel Size
+
+```csharp
+HtmlToPdf converter = new HtmlToPdf();
+
+// The page width follows a 1000 pixel window: 1000 * 0.75 = 750 points
+converter.PageWidthFromBrowserWindow(1000);
+
+// A4 height for each page; PageWidthFromBrowserWindow(1000, singlePage: true) gives one page instead
+converter.Document.PageSize = PdfPageSize.A4;
+
+byte[] pdf = converter.ConvertUrlToMemory(url);
+
+// The same settings made one by one
+converter.Document.AutoResizePdfPageWidth = true;
+converter.BrowserWidth = 1000;
+```
+
+## Sample11.cs - A Wide Table on a Landscape Page
+
+```csharp
+HtmlToPdf converter = new HtmlToPdf();
+
+// A4 landscape, the HTML laid out at its 1123 pixel content width
+converter.LayoutAtPageWidth(PdfPageSize.A4, PdfPageOrientation.Landscape);
+
+// A table built for 1280 pixels: a 1280 pixel window scaled to the page, zoom 87.71
+// converter.FitBrowserWindowToPage(PdfPageSize.A4, PdfPageOrientation.Landscape, 1280);
+
+byte[] pdf = converter.ConvertUrlToMemory(url);
+```
+
+## Sample12.cs - The Same Output as Save as PDF in Chrome
+
+```csharp
+HtmlToPdf converter = new HtmlToPdf();
+
+converter.PrintLikeChrome(PdfPageSize.A4);
+
+byte[] pdf = converter.ConvertUrlToMemory(url);
+
+// The same settings made one by one
+converter.Document.AutoResizePdfPageWidth = false;
+converter.Document.PageSize = PdfPageSize.A4;
+// Chrome prints with 1 cm margins, print media type and no backgrounds
+converter.Document.Margins = new PdfMargins(28, 28, 28, 28);
+converter.MediaType = "print";
+converter.Document.PrintBackgrounds = false;
+// Viewer width equal to the content width: (595 - 56) * 4 / 3, rounded down = 718 pixels
+converter.BrowserWidth = 718;
+```
+
+## Sample13.cs - A Page in Its Mobile Layout
+
+```csharp
+HtmlToPdf converter = new HtmlToPdf();
+
+// A phone window of 412 pixels enlarged to an A4 page
+converter.FitBrowserWindowToPage(PdfPageSize.A4, PdfPageOrientation.Portrait, 412);
+
+byte[] pdf = converter.ConvertUrlToMemory(url);
+
+// The same settings made one by one
+converter.Document.AutoResizePdfPageWidth = false;
+converter.Document.PageSize = PdfPageSize.A4;
+// Lay the page out at 793 / 1.9256 = 412 pixels and draw it at 192.56 percent
+converter.BrowserZoom = 192.56;
+converter.BrowserWidth = 412;
+```
+
+## Sample14.cs - A Receipt on One Page of Fixed Width
+
+```csharp
+HtmlToPdf converter = new HtmlToPdf();
+
+// One page 227 points (80 mm) wide with 14 point (5 mm) margins, as tall as the content
+converter.SinglePageOfWidth(227, 14);
+
+byte[] pdf = converter.ConvertHtmlToMemory(receiptHtml, baseUrl);
+
+// The same settings made one by one: 5 mm margins are 14 points
+converter.Document.PageSize = new PdfPageSize(227, 227);
+converter.Document.Margins = new PdfMargins(14, 14, 14, 14);
+converter.Document.AutoResizePdfPageWidth = false;
+converter.Document.AutoResizePdfPageHeight = true;
+// the content width in pixels: (227 - 2 * 14) * 4 / 3, rounded down
+converter.BrowserWidth = 265;
+converter.BrowserZoom = 100;
+```
+
+## Sample15.cs - Options Set After a Layout Method
+
+```csharp
+// A4 landscape in the default layout, with margins set after the call:
+// the zoom is computed for the landscape page and the margins
+converter.FitBrowserWindowToPage(PdfPageSize.A4);
+converter.Document.PageOrientation = PdfPageOrientation.Landscape;
+converter.Document.Margins = new PdfMargins(36, 36, 0, 0);
+
+// Setting the zoom ends the automatic layout: the page is laid out for zoom 90, whatever its size
+converter.BrowserZoom = 90;
+```

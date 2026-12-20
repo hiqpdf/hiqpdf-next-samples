@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>HiQPdf.Next.Samples.Migration</RootNamespace>
+    <AssemblyName>DinkToPdfSample</AssemblyName>
+    <!-- for Haukcode.WkHtmlToPdfDotNet code: the classes of the adapter in the WkHtmlToPdfDotNet namespaces -->
+    <!-- <DefineConstants>$(DefineConstants);WKHTMLTOPDFDOTNET</DefineConstants> -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- the package of the platform the application runs on: HiQPdf.Next.Windows, HiQPdf.Next.Windows.Arm64,
+         HiQPdf.Next.Linux, HiQPdf.Next.Linux.Arm64, HiQPdf.Next.MacOS, or HiQPdf.Next for all of them -->
+    <PackageReference Include="HiQPdf.Next.Windows" Version="19.4.1" />
+  </ItemGroup>
+
+</Project>

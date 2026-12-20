@@ -7,3 +7,11 @@ Source topic: https://www.hiqpdf.com/documentation/hiqpdf-next-dotnet/html/insta
 | File | Section | Lines |
 | --- | --- | --- |
 | `Sample1.cs` | Setting the Global Serial Number | 3 |
+
+## Sample1.cs - Setting the Global Serial Number
+
+```csharp
+// Replace the demo serial number with the serial number received upon purchase
+// to run the converter in licensed mode
+Licensing.SerialNumber = "your-serial-number";
+```
